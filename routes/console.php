@@ -8,8 +8,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-// Drain the queue (campaign emails etc.) — runs ~once a minute, exits when empty.
-Schedule::command('queue:work --stop-when-empty --max-time=55 --tries=3')->everyMinute()->withoutOverlapping();
+// Queued jobs (emails, notifications) are run by the always-on routepilot-worker service, not from here.
 
 // Keep the dashboard weather cache warm so visitor loads never call the API inline.
 Schedule::command('app:warm-weather')->everyThirtyMinutes()->withoutOverlapping();
