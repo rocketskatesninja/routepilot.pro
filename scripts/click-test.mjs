@@ -99,6 +99,7 @@ const PAGES = {
         '/settings/password',
         '/settings/appearance',
         '/settings/two-factor',
+        '/settings/notifications',
         '/field',
     ],
     tech: ['/dashboard', '/schedule', '/reports', '/work-orders', '/notifications', '/assistant', '/settings/profile', '/field'],
