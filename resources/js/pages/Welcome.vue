@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useReveal } from '@/composables/useReveal';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import {
@@ -14,6 +15,7 @@ import {
     Globe,
     LayoutGrid,
     Lock,
+    Menu,
     Move,
     Package,
     RotateCw,
@@ -203,6 +205,26 @@ const included = [
                 </div>
 
                 <div class="flex items-center gap-3 sm:gap-5">
+                    <!-- On a phone the section links (and Sign In) live in this menu. -->
+                    <DropdownMenu>
+                        <DropdownMenuTrigger as-child>
+                            <button
+                                type="button"
+                                class="rounded-md p-2 sm:hidden"
+                                :class="scrolled ? 'text-muted-foreground' : 'text-sky-100/90'"
+                                aria-label="Menu"
+                            >
+                                <Menu class="size-5" />
+                            </button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" class="w-44">
+                            <DropdownMenuItem as-child><a href="#how">How it works</a></DropdownMenuItem>
+                            <DropdownMenuItem as-child><a href="#features">Features</a></DropdownMenuItem>
+                            <DropdownMenuItem as-child><a :href="demoUrl" target="_blank">Demo</a></DropdownMenuItem>
+                            <DropdownMenuItem as-child><a href="#pricing">Pricing</a></DropdownMenuItem>
+                            <DropdownMenuItem v-if="!isAuthed" as-child><Link :href="route('login')">Sign In</Link></DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                     <Link
                         v-if="isAuthed"
                         :href="route('dashboard')"
@@ -213,7 +235,7 @@ const included = [
                     <template v-else>
                         <Link
                             :href="route('login')"
-                            class="text-sm font-medium transition-colors"
+                            class="hidden text-sm font-medium transition-colors sm:inline"
                             :class="scrolled ? 'text-muted-foreground hover:text-foreground' : 'text-sky-100/90 hover:text-white'"
                         >
                             Sign In
@@ -251,7 +273,7 @@ const included = [
                     ></div>
                 </div>
 
-                <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+                <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-12">
                     <!-- Left: copy -->
                     <div class="text-center lg:text-left">
                         <span
@@ -289,13 +311,15 @@ const included = [
                         </p>
                     </div>
 
-                    <!-- Right: the RoutePilot mark at size — the same glyph as the header logo,
-                         rendered as a glowing object. Decorative (the name is in the header + h1),
-                         so it's hidden from assistive tech. The live demo now has its own section. -->
-                    <div class="hero-animate hero-d3 hidden lg:flex lg:items-center lg:justify-center">
-                        <div class="rp-mark" aria-hidden="true">
-                            <RouteIcon :stroke-width="2.5" />
-                        </div>
+                    <!-- Right: the product itself — the office dashboard with today's routes on the map. -->
+                    <div class="hero-animate hero-d3 hidden lg:block">
+                        <img
+                            src="/assets/images/screenshots/hero-dashboard.jpg"
+                            alt="The RoutePilot dashboard: today's stops, customer requests and the day's routes on a map"
+                            width="1280"
+                            height="748"
+                            class="hero-shot"
+                        />
                     </div>
                 </div>
             </section>
