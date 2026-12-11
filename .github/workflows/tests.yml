@@ -7,9 +7,14 @@ on:
   pull_request:
     branches:
       - main
+  # Mondays 09:00 UTC: only the security audits, so a new advisory shows up without waiting for a push.
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
 
 jobs:
   ci:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
 
     steps:
