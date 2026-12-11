@@ -101,7 +101,7 @@ test('the page lists only the notification types the user gets, all on by defaul
             ->missing('types.service_request'));
 });
 
-test('only Agent+ agents get the new-work-order type', function () {
+test('only Tech+ agents get the new-work-order type', function () {
     $agent = User::factory()->agent()->for($this->tenant)->create();
     $plus = User::factory()->agent()->for($this->tenant)->create(['agent_plus' => true]);
 

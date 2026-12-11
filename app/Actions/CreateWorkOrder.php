@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
 
 /**
  * Add a work order to the company's task list. One raised from a visit tells
- * the office (admins and Agent+), and whoever it's assigned to hears it's
+ * the office (admins and Tech+), and whoever it's assigned to hears it's
  * theirs, once whatever wraps this has saved, so a visit that fails to save
  * never sends an alert for a task that doesn't exist.
  */

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 /**
- * Add or edit a work order (admins and Agent+, per WorkOrderPolicy). The pool
+ * Add or edit a work order (admins and Tech+, per WorkOrderPolicy). The pool
  * and the assignee must belong to the same company.
  */
 class WorkOrderRequest extends FormRequest

@@ -60,7 +60,7 @@ const cards = computed(() => [
     { label: 'Visits this month', value: String(props.visits_month), accent: '', series: visitValues.value, spark: 'hsl(var(--chart-2))' },
     { label: 'Visits this week', value: String(props.visits_week), accent: '' },
     { label: 'Active pools', value: String(props.active_pools), accent: '' },
-    { label: 'Active agents', value: String(props.active_agents), accent: '' },
+    { label: 'Active techs', value: String(props.active_agents), accent: '' },
 ]);
 </script>
 

@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
                         ref="inputEl"
                         v-model="q"
                         type="text"
-                        placeholder="Search customers, pools, agents…"
+                        placeholder="Search customers, pools, techs…"
                         class="placeholder:text-muted-foreground h-14 w-full bg-transparent text-base outline-none sm:h-12 sm:text-sm"
                         aria-label="Search"
                     />
@@ -192,7 +192,7 @@ onBeforeUnmount(() => {
                 </div>
                 <div class="min-h-0 flex-1 overflow-y-auto p-2 sm:max-h-[60vh] sm:flex-none">
                     <p v-if="!q.trim()" class="text-muted-foreground px-3 py-10 text-center text-sm">
-                        Search customers, pools, and agents — or type a page name to jump there.
+                        Search customers, pools, and techs — or type a page name to jump there.
                     </p>
                     <p v-else-if="loading && !remote.length" class="text-muted-foreground px-2 py-3 text-sm">Searching…</p>
                     <template v-for="(g, gi) in groups" :key="g.label">

@@ -64,7 +64,7 @@ class WorkOrder extends Model
     }
 
     /**
-     * The ones a user may see: all of them for admins and Agent+, a tech only theirs.
+     * The ones a user may see: all of them for admins and Tech+, a tech only theirs.
      *
      * @param  Builder<WorkOrder>  $query
      */

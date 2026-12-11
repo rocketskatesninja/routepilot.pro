@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Notification;
 use Inertia\Testing\AssertableInertia as Assert;
 
 /*
- * The Work orders page: admins and Agent+ run the whole list; a regular tech
+ * The Work orders page: admins and Tech+ run the whole list; a regular tech
  * sees, notes and closes only the work orders assigned to them.
  */
 
@@ -47,15 +47,15 @@ function listedFor(User $user, string $query = ''): array
     return $titles;
 }
 
-test('the office and Agent+ see every work order; a tech sees only the ones assigned to them', function () {
+test('the office and Tech+ see every work order; a tech sees only the ones assigned to them', function () {
     workOrder(['title' => 'Theirs', 'assigned_to' => $this->tech->id]);
     workOrder(['title' => 'Nobody yet']);
     workOrder(['title' => 'Someone else', 'assigned_to' => $this->otherTech->id]);
-    workOrder(['title' => 'For Agent+', 'assigned_to' => $this->agentPlus->id]);
+    workOrder(['title' => 'For Tech+', 'assigned_to' => $this->agentPlus->id]);
 
     expect(listedFor($this->admin))->toHaveCount(4)
         ->and(listedFor($this->agentPlus))->toHaveCount(4)
-        ->and(listedFor($this->agentPlus, '?mine=1'))->toBe(['For Agent+'])
+        ->and(listedFor($this->agentPlus, '?mine=1'))->toBe(['For Tech+'])
         ->and(listedFor($this->tech))->toBe(['Theirs'])
         ->and(listedFor($this->tech, '?mine=0'))->toBe(['Theirs']); // "Mine" can't widen a tech's list
 });
@@ -131,7 +131,7 @@ test('a tech can see, note and close their own work order, but not edit, add or 
     expect($notTheirs->fresh()?->status)->toBe('open');
 });
 
-test('admins and Agent+ add, edit and assign; the person given it hears about it', function () {
+test('admins and Tech+ add, edit and assign; the person given it hears about it', function () {
     Notification::fake();
 
     $this->actingAs($this->agentPlus)->post('/work-orders', [

@@ -212,7 +212,7 @@ test('assembled widget data is tenant-scoped and lazy', function () {
 
     $data = app(AssembleDashboardData::class)->handle($this->admin, ['stats']);
 
-    expect($data['stats']['tiles'][3])->toMatchArray(['label' => 'Agents', 'value' => 1]) // only this tenant's active agent
+    expect($data['stats']['tiles'][3])->toMatchArray(['label' => 'Techs', 'value' => 1]) // only this tenant's active agent
         ->and($data)->toHaveKey('stats')
         ->and($data)->not->toHaveKey('my_route');     // only the enabled widget was computed
 });

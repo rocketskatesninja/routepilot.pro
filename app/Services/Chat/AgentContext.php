@@ -9,7 +9,7 @@ use App\Models\Tenant;
 use App\Models\User;
 
 /**
- * The tech assistant's live data: who they are, what Agent Plus lets them do,
+ * The tech assistant's live data: who they are, what Tech+ lets them do,
  * and how far along today's route is. Stop details (address, gate code, last
  * test, work orders) come from the my_route look-up.
  */
@@ -29,8 +29,8 @@ class AgentContext
 
         return "YOUR DAY\nTechnician: {$agent->displayName()}\n"
             .($agent->isAgentPlus()
-                ? "Agent Plus: yes. They can rearrange their own route and skip or unskip their own stops on My Route, and see every report and work order.\n"
-                : "Agent Plus: no. They can't skip, move or reassign stops themselves: the office does that, so tell them to ask the office.\n")
+                ? "Tech+: yes. They can rearrange their own route and skip or unskip their own stops on My Route, and see every report and work order.\n"
+                : "Tech+: no. They can't skip, move or reassign stops themselves: the office does that, so tell them to ask the office.\n")
             .$today;
     }
 }

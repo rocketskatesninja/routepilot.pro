@@ -43,11 +43,11 @@ Two tabs:
 
 Customers and techs.
 
-- **Add customer** (name, email, phone, address; you can add their first pool at the same time). **Add agent** adds a tech.
+- **Add customer** (name, email, phone, address; you can add their first pool at the same time). **Add tech** adds a tech.
 - Open a customer to edit their details, **Email settings** (visit reports, reminders, news), invite them to the customer portal, or see their pools and balance.
 - **Archive** a customer who has left: it stops their plans. The **Archived** filter lists them; open one to **Restore** them, **Remove personal details**, or **Delete permanently**.
 - **Email people** sends an email to a group of customers.
-- Open a tech to edit them, turn Agent Plus on or off (lets a tech rearrange their own route), or deactivate them.
+- Open a tech to edit them, turn Tech+ on or off (lets a tech rearrange their own route), or deactivate them.
 
 ## Pools (/pools)
 

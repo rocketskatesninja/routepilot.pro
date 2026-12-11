@@ -239,7 +239,7 @@ const canField = computed(() => ['agent', 'tenant_admin'].includes(usePage<Share
                             <SortableTh sort-key="date" :active="props.sort">Date</SortableTh>
                             <SortableTh sort-key="pool" :active="props.sort">Pool</SortableTh>
                             <SortableTh sort-key="customer" :active="props.sort" class="hidden @sm:table-cell">Customer</SortableTh>
-                            <SortableTh sort-key="agent" :active="props.sort" class="hidden @lg:table-cell">Agent</SortableTh>
+                            <SortableTh sort-key="agent" :active="props.sort" class="hidden @lg:table-cell">Tech</SortableTh>
                         </template>
                         <template #row="{ item }">
                             <td class="px-4 py-2.5 font-medium">{{ item.completed_on }}</td>

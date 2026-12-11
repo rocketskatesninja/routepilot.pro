@@ -14,7 +14,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 
 /*
  * Work orders where people already look: the dashboard widget (the office and
- * Agent+ see the whole list, a tech their own) and the field visit screen (the
+ * Tech+ see the whole list, a tech their own) and the field visit screen (the
  * pool's open ones, read-only, in the day bundle so they show offline).
  */
 
@@ -59,7 +59,7 @@ test('the dashboard widget lists open work orders, most pressing first, five at 
         ->and($widget['orders'][1]['overdue'])->toBeTrue();
 });
 
-test('Agent+ sees the whole list on the dashboard; a tech sees only theirs', function () {
+test('Tech+ sees the whole list on the dashboard; a tech sees only theirs', function () {
     WorkOrder::factory()->for($this->tenant)->create(['title' => 'Theirs', 'assigned_to' => $this->tech->id]);
     WorkOrder::factory()->for($this->tenant)->create(['title' => 'Nobody yet']);
     WorkOrder::factory()->for(Tenant::factory())->create(['title' => 'Another company']);

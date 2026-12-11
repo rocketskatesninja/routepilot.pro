@@ -86,7 +86,7 @@ class ScheduleController extends Controller
             // Admins always get the bucket as a drop target; it's saved the first time a stop lands in it.
             'unassigned' => $unassignedRoute !== null ? $this->presentRoute($unassignedRoute) : ($canManage ? $this->emptyRoute() : null),
             'canManage' => $canManage,
-            // An Agent+ may manage only their own route card; the UI matches this id.
+            // An Tech+ may manage only their own route card; the UI matches this id.
             'manageAgentId' => $user?->isAgentPlus() ? $user->id : null,
             'hq' => $hq,
             'mapsKey' => is_string($browserKey) && $browserKey !== '' ? $browserKey : null,
@@ -144,7 +144,7 @@ class ScheduleController extends Controller
 
     /**
      * Whether the user may manage a given route: admins manage every route, an
-     * Agent+ manages only the route assigned to them.
+     * Tech+ manages only the route assigned to them.
      */
     private function canManageRoute(?User $user, ?Route $route): bool
     {
@@ -169,7 +169,7 @@ class ScheduleController extends Controller
         return back()->with('success', "Optimized {$result['optimized']} stops · {$result['total_distance_km']} km.");
     }
 
-    /** Skip a stop that's still due (office, or the Agent+ assigned to its route). */
+    /** Skip a stop that's still due (office, or the Tech+ assigned to its route). */
     public function skipStop(Request $request, RouteStop $stop, SkipStop $skip): RedirectResponse
     {
         // RouteStop isn't globally scoped; its Route is, so a foreign stop's route resolves to null.
@@ -182,7 +182,7 @@ class ScheduleController extends Controller
             : back()->with('error', 'Only a stop that is still due can be skipped.');
     }
 
-    /** Put a skipped stop back (office, or the Agent+ assigned to its route). */
+    /** Put a skipped stop back (office, or the Tech+ assigned to its route). */
     public function unskipStop(Request $request, RouteStop $stop, UnskipStop $unskip): RedirectResponse
     {
         abort_if($stop->route === null, 404);
@@ -198,7 +198,7 @@ class ScheduleController extends Controller
      * ids. Only that day's routes and stops are touched. An admin may move a
      * still-due stop onto another tech's route (that day only; the plan keeps its
      * tech), into the unassigned bucket, or onto their own route; those last two
-     * are sent without an id until they first hold a stop. An Agent+ only
+     * are sent without an id until they first hold a stop. An Tech+ only
      * reorders their own route.
      */
     public function arrange(Request $request): RedirectResponse
@@ -231,7 +231,7 @@ class ScheduleController extends Controller
                     continue;
                 }
                 if (! $isAdmin && (int) $route->getAttribute('agent_id') !== $user->id) {
-                    continue; // an Agent+ may only reorder their own route
+                    continue; // an Tech+ may only reorder their own route
                 }
 
                 $stops = RouteStop::query()

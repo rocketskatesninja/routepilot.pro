@@ -26,7 +26,7 @@ use Inertia\Response;
 /**
  * Back-office Reports screen — completed service visits on the table+drawer
  * pattern. The drawer is the full visit report: readings, treatments, tasks,
- * and notes. The office and Agent+ agents see every report; other agents see
+ * and notes. The office and Tech+ agents see every report; other agents see
  * only their own. Admins edit or delete any report, agents edit their own.
  */
 class ReportController extends Controller

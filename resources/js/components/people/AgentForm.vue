@@ -33,7 +33,7 @@ const submit = () => saveRecord(form, '/agents', editing?.id ?? null, () => emit
 <template>
     <form class="space-y-4 text-sm" @submit.prevent="submit">
         <PaneHeader
-            :title="editing ? 'Edit agent' : 'New agent'"
+            :title="editing ? 'Edit tech' : 'New tech'"
             :summary="editing ? 'Update their profile and access.' : 'They sign in with this email and password.'"
         />
         <ImageUpload
@@ -58,12 +58,12 @@ const submit = () => saveRecord(form, '/agents', editing?.id ?? null, () => emit
             <PasswordInput id="a_pw" v-model="form.password" autocomplete="new-password" />
         </FormField>
         <label class="flex items-center gap-2"
-            ><input v-model="form.agent_plus" type="checkbox" /> Agent+ (reorder and skip stops on their route, and see every report)</label
+            ><input v-model="form.agent_plus" type="checkbox" /> Tech+ (reorder and skip stops on their route, and see every report)</label
         >
         <label v-if="editing" class="flex items-center gap-2"><input v-model="form.is_active" type="checkbox" /> Active (can log in)</label>
         <div class="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" @click="emit('close')">Cancel</Button>
-            <Button type="submit" :disabled="form.processing">{{ editing ? 'Save' : 'Add agent' }}</Button>
+            <Button type="submit" :disabled="form.processing">{{ editing ? 'Save' : 'Add tech' }}</Button>
         </div>
     </form>
 </template>

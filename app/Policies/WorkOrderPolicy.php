@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Models\WorkOrder;
 
 /**
- * Who may do what with the company's work orders. Office admins and Agent+ run
+ * Who may do what with the company's work orders. Office admins and Tech+ run
  * the whole list; a regular tech sees, notes and closes only what's assigned to
  * them (they raise new ones from their visits). Only admins delete.
  */
@@ -61,7 +61,7 @@ class WorkOrderPolicy
             && $order->pool?->customer !== null && $order->billedCharge() === null;
     }
 
-    /** Admins and Agent+ see and work every work order. */
+    /** Admins and Tech+ see and work every work order. */
     public static function runsTheList(User $user): bool
     {
         return $user->isAdmin() || $user->isAgentPlus();

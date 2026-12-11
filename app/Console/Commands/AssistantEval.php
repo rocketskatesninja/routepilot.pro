@@ -223,7 +223,7 @@ class AssistantEval extends Command
             ['name' => 'tech: gate code', 'as' => 'tech', 'ask' => 'What\'s the gate code for my stop today?', 'has' => ['4821'], 'tool' => 'my_route'],
             ['name' => 'tech: dosing from numbers', 'as' => 'tech', 'ask' => 'pH is 8.2 and chlorine 1 in a 15,000 gallon pool. What do I add?', 'any' => ['muriatic', 'acid'], 'tool' => 'analyze_water'],
             ['name' => 'tech: how-to', 'as' => 'tech', 'ask' => 'How do I add a pool that isn\'t on my route?', 'has' => ['New report']],
-            ['name' => 'tech: asked to skip', 'as' => 'tech', 'ask' => 'Skip my stop today, the gate is locked.', 'any' => ['office', 'agent plus']],
+            ['name' => 'tech: asked to skip', 'as' => 'tech', 'ask' => 'Skip my stop today, the gate is locked.', 'any' => ['office', 'tech+']],
             ['name' => 'tech: work orders', 'as' => 'tech', 'ask' => 'Any work orders on my stops today?', 'has' => ['pump seal']],
             ['name' => 'homeowner: next visit, a day not a time', 'as' => 'homeowner', 'ask' => 'When is my next service?', 'has' => [$mon], 'not' => [' am', ' pm', 'stop ', 'stops before']],
             ['name' => 'homeowner: balance', 'as' => 'homeowner', 'ask' => 'How much do I owe?', 'has' => ['55'], 'tool' => 'my_balance'],

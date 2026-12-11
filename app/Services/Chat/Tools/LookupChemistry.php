@@ -37,7 +37,7 @@ class LookupChemistry extends AssistantTool
         ];
     }
 
-    /** Office, and techs (their own visits' tests unless Agent Plus). */
+    /** Office, and techs (their own visits' tests unless Tech+). */
     public function availableTo(User $user): bool
     {
         return in_array($user->role, ['tenant_admin', 'agent'], true);

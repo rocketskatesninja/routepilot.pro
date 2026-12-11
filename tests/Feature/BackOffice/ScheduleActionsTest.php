@@ -74,7 +74,7 @@ test('agents cannot run schedule actions', function () {
     $this->actingAs($this->agent)->post('/schedule/materialize')->assertForbidden();
 });
 
-// --- Agent+ self-manages their own route only ---
+// --- Tech+ self-manages their own route only ---
 
 /** An agent with the agent_plus flag forced on (not mass-assignable). */
 function plusAgent(Tenant $tenant): User
@@ -92,7 +92,7 @@ function stopOn(Route $route, Tenant $tenant, int $order): RouteStop
     return RouteStop::factory()->for($route)->for($pool)->create(['status' => 'pending', 'stop_order' => $order]);
 }
 
-test('an Agent+ can skip a stop on their own route', function () {
+test('an Tech+ can skip a stop on their own route', function () {
     $plus = plusAgent($this->tenant);
     $route = Route::factory()->for($this->tenant)->create(['agent_id' => $plus->id, 'scheduled_date' => today()]);
     $stop = stopOn($route, $this->tenant, 1);
@@ -103,7 +103,7 @@ test('an Agent+ can skip a stop on their own route', function () {
         ->and($stop->fresh()?->skip_reason)->toBe('Skipped by tech');
 });
 
-test('an Agent+ cannot skip a stop on another route', function () {
+test('an Tech+ cannot skip a stop on another route', function () {
     $plus = plusAgent($this->tenant);
     $other = Route::factory()->for($this->tenant)->create(['agent_id' => $this->agent->id, 'scheduled_date' => today()]);
     $stop = stopOn($other, $this->tenant, 1);
@@ -119,7 +119,7 @@ test('a plain agent cannot skip a stop on their own route', function () {
     $this->actingAs($this->agent)->post("/stops/{$stop->id}/skip")->assertForbidden();
 });
 
-test('an Agent+ can reorder their own route but not another', function () {
+test('an Tech+ can reorder their own route but not another', function () {
     $plus = plusAgent($this->tenant);
     $mine = Route::factory()->for($this->tenant)->create(['agent_id' => $plus->id, 'scheduled_date' => today()]);
     $m1 = stopOn($mine, $this->tenant, 1);
@@ -140,7 +140,7 @@ test('an Agent+ can reorder their own route but not another', function () {
     expect($t1->fresh()?->stop_order)->toBe(1)->and($t2->fresh()?->stop_order)->toBe(2);
 });
 
-test('an Agent+ can optimize their own route but not another', function () {
+test('an Tech+ can optimize their own route but not another', function () {
     $plus = plusAgent($this->tenant);
     $mine = Route::factory()->for($this->tenant)->create(['agent_id' => $plus->id, 'scheduled_date' => today()]);
     $theirs = Route::factory()->for($this->tenant)->create(['agent_id' => $this->agent->id, 'scheduled_date' => today()]);
@@ -149,7 +149,7 @@ test('an Agent+ can optimize their own route but not another', function () {
     $this->actingAs($plus)->post("/routes/{$theirs->id}/optimize")->assertForbidden();
 });
 
-test('the schedule view tells an Agent+ which route they manage', function () {
+test('the schedule view tells an Tech+ which route they manage', function () {
     $plus = plusAgent($this->tenant);
 
     $this->actingAs($plus)->get('/schedule')

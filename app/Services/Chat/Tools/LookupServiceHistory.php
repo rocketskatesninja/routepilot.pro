@@ -38,7 +38,7 @@ class LookupServiceHistory extends AssistantTool
         ];
     }
 
-    /** Office, and techs (their own visits unless Agent Plus, as on the Reports page). */
+    /** Office, and techs (their own visits unless Tech+, as on the Reports page). */
     public function availableTo(User $user): bool
     {
         return in_array($user->role, ['tenant_admin', 'agent'], true);

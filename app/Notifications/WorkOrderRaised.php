@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Models\WorkOrder;
 
 /**
- * A tech raised a work order from a visit — tells the office (admins and Agent+)
+ * A tech raised a work order from a visit — tells the office (admins and Tech+)
  * in the bell, live.
  */
 class WorkOrderRaised extends InAppNotification

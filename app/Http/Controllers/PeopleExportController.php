@@ -62,7 +62,7 @@ class PeopleExportController extends Controller
 
         return $rows->map(fn (object $r): array => [
             'name' => trim($r->first_name.' '.$r->last_name),
-            'type' => $r->person_type === 'agent' ? 'Agent' : 'Customer',
+            'type' => $r->person_type === 'agent' ? 'Tech' : 'Customer',
             'email' => (string) $r->email,
             'phone' => (string) $r->phone,
             'address' => $r->person_type === 'customer' ? (string) ($addresses[$r->id] ?? '') : '',
@@ -103,7 +103,7 @@ class PeopleExportController extends Controller
         $tenant = app()->has('tenant') ? app('tenant') : null;
         $summary = implode(', ', array_filter([
             $rows->count().' '.match ($filters['type']) {
-                'agents' => str('agent')->plural($rows->count()),
+                'agents' => str('tech')->plural($rows->count()),
                 'customers', 'archived' => str('customer')->plural($rows->count()),
                 default => $rows->count() === 1 ? 'person' : 'people',
             },

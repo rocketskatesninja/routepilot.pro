@@ -248,7 +248,7 @@ test('my_route gives a tech each stop as the field app shows it', function () {
         ->and((new MyRoute)->execute(['date' => 'tomorrow'], $tech))->toContain('no stops');
 });
 
-test('a tech without Agent Plus sees only their own visits and work orders', function () {
+test('a tech without Tech+ sees only their own visits and work orders', function () {
     $tech = techDay($this);
 
     $history = (new LookupServiceHistory)->execute(['customer_name' => 'Jane'], $tech);

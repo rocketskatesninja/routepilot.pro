@@ -187,7 +187,7 @@ function save() {
                                         <th class="px-4 py-2 font-medium">Company</th>
                                         <th class="px-4 py-2 font-medium">Status</th>
                                         <th class="px-4 py-2 text-right font-medium">Pools</th>
-                                        <th class="px-4 py-2 text-right font-medium">Agents</th>
+                                        <th class="px-4 py-2 text-right font-medium">Techs</th>
                                         <th class="px-4 py-2 text-right font-medium">Est. / mo</th>
                                     </tr>
                                 </thead>

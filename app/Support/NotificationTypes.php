@@ -13,7 +13,7 @@ use App\Models\User;
  */
 final class NotificationTypes
 {
-    /** type => [name, what it is, who gets it] ('agent_plus' = agents with Agent+) */
+    /** type => [name, what it is, who gets it] ('agent_plus' = agents with Tech+) */
     public const TYPES = [
         'lead_submitted' => ['New leads', 'Someone fills in a form or chats on your website.', ['tenant_admin']],
         'service_request' => ['Service requests', 'A customer asks for something from their portal.', ['tenant_admin']],
@@ -22,8 +22,8 @@ final class NotificationTypes
         'autopay_declined' => ['Declined autopay', 'A customer’s card is declined.', ['tenant_admin']],
         'missed_stops' => ['Missed stops', 'Morning check: yesterday’s stops nobody finished or skipped.', ['tenant_admin']],
         'no_routes_tomorrow' => ['No routes tomorrow', 'Morning check: nothing is scheduled for tomorrow.', ['tenant_admin']],
-        'unassigned_pools' => ['Unassigned pools', 'Morning check: pools with a plan but no agent.', ['tenant_admin']],
-        'idle_agents' => ['Idle agents', 'Morning check: agents with no stops today.', ['tenant_admin']],
+        'unassigned_pools' => ['Unassigned pools', 'Morning check: pools with a plan but no tech.', ['tenant_admin']],
+        'idle_agents' => ['Idle techs', 'Morning check: techs with no stops today.', ['tenant_admin']],
         'stale_chemistry' => ['Stale chemistry', 'Morning check: pools not tested in over 2 weeks.', ['tenant_admin']],
         'overdue_balances' => ['Overdue balances', 'Morning check: customers with bills past due.', ['tenant_admin']],
         'mail_failed' => ['Your mail server', 'Your mail server couldn’t send, so the email went out from RoutePilot.', ['tenant_admin']],

@@ -115,8 +115,8 @@ class SendCampaign
     public function audiencesFor(User $sender): array
     {
         $defs = $sender->isSuperAdmin()
-            ? [['tenants', 'All tenant admins'], ['agents', 'All agents'], ['customers', 'All customers']]
-            : [['customers', 'All customers'], ['agents', 'All agents']];
+            ? [['tenants', 'All tenant admins'], ['agents', 'All techs'], ['customers', 'All customers']]
+            : [['customers', 'All customers'], ['agents', 'All techs']];
 
         return array_map(fn (array $d): array => [
             'key' => $d[0],

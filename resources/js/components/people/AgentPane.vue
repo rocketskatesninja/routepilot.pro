@@ -15,9 +15,9 @@ const props = defineProps<{ agent: AgentDetail; canManage: boolean }>();
 const emit = defineEmits<{ edit: []; gone: [] }>();
 
 const summary = (a: AgentDetail) =>
-    `Agent. ${a.stats.completed_visits} visit${a.stats.completed_visits === 1 ? '' : 's'} done, ${a.stats.this_week} this week.`;
+    `Tech. ${a.stats.completed_visits} visit${a.stats.completed_visits === 1 ? '' : 's'} done, ${a.stats.this_week} this week.`;
 function remove() {
-    if (!confirm('Remove this agent? Their visit history is preserved.')) return;
+    if (!confirm('Remove this tech? Their visit history is preserved.')) return;
     router.delete(`/agents/${props.agent.id}`, { preserveScroll: true, onSuccess: () => emit('gone') });
 }
 </script>
@@ -52,8 +52,8 @@ function remove() {
             <p class="text-muted-foreground text-sm">
                 {{
                     agent.agent_plus
-                        ? 'Agent+ is on: they can reorder and skip stops on their own route, and see every report.'
-                        : 'They work the route as it’s planned and see only their own reports. Turn on Agent+ to let them reorder and skip stops and see every report.'
+                        ? 'Tech+ is on: they can reorder and skip stops on their own route, and see every report.'
+                        : 'They work the route as it’s planned and see only their own reports. Turn on Tech+ to let them reorder and skip stops and see every report.'
                 }}
             </p>
         </PaneSection>

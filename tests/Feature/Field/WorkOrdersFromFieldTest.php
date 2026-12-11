@@ -73,7 +73,7 @@ test('a phone still on the single box (an older copy of the app, or a queued vis
         ->toBe(['title' => 'Skimmer lid is cracked', 'details' => 'Order a new one from the supplier', 'urgent' => true]);
 });
 
-test('the office hears about it: admins and Agent+, not the tech who raised it, other techs or other companies', function () {
+test('the office hears about it: admins and Tech+, not the tech who raised it, other techs or other companies', function () {
     $agentPlus = User::factory()->agent()->for($this->tenant)->create();
     $agentPlus->forceFill(['agent_plus' => true])->save();
     $otherTech = User::factory()->agent()->for($this->tenant)->create();

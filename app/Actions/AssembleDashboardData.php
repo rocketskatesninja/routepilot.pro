@@ -218,7 +218,7 @@ class AssembleDashboardData
             ['label' => 'Stops today', 'value' => $stops->count()],
             ['label' => 'Completed', 'value' => $stops->where('status', 'completed')->count(), 'accent' => 'text-emerald-600 dark:text-emerald-400'],
             ['label' => 'Remaining', 'value' => $stops->whereIn('status', RouteStop::DUE)->count()],
-            ['label' => 'Agents', 'value' => User::query()->where('tenant_id', $user->getAttribute('tenant_id'))->where('role', 'agent')->where('is_active', true)->count()],
+            ['label' => 'Techs', 'value' => User::query()->where('tenant_id', $user->getAttribute('tenant_id'))->where('role', 'agent')->where('is_active', true)->count()],
             ['label' => 'Customers', 'value' => Customer::query()->count()],
             ['label' => 'Pools', 'value' => Pool::query()->count()],
         ]];
@@ -539,7 +539,7 @@ class AssembleDashboardData
     }
 
     /**
-     * The five most pressing open work orders: the whole list for admins and Agent+,
+     * The five most pressing open work orders: the whole list for admins and Tech+,
      * just their own for a tech (as on the Work orders page).
      *
      * @return array{orders: list<array<string, mixed>>, open: int, mine: bool}

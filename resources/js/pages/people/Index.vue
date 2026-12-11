@@ -121,7 +121,7 @@ function exportUrl(format: 'csv' | 'pdf') {
 const tabs = [
     { key: 'all', label: 'All' },
     { key: 'customers', label: 'Customers' },
-    { key: 'agents', label: 'Agents' },
+    { key: 'agents', label: 'Techs' },
     { key: 'archived', label: 'Archived' },
 ] as const;
 
@@ -173,8 +173,8 @@ function closeDrawer() {
             <Button v-if="props.canManage" size="sm" title="New customer" @click="openForm('new-customer')">
                 <UserPlus class="size-4 sm:mr-1" /><span class="hidden sm:inline">Customer</span>
             </Button>
-            <Button v-if="props.canManage" size="sm" variant="outline" title="New agent" @click="openForm('new-agent')">
-                <HardHat class="size-4 sm:mr-1" /><span class="hidden sm:inline">Agent</span>
+            <Button v-if="props.canManage" size="sm" variant="outline" title="New tech" @click="openForm('new-agent')">
+                <HardHat class="size-4 sm:mr-1" /><span class="hidden sm:inline">Tech</span>
             </Button>
             <Button
                 v-if="props.canEmail"
@@ -252,7 +252,9 @@ function closeDrawer() {
                                 </div>
                             </td>
                             <td class="px-4 py-2.5">
-                                <Chip :tone="person.person_type === 'agent' ? 'info' : 'good'" class="capitalize">{{ person.person_type }}</Chip>
+                                <Chip :tone="person.person_type === 'agent' ? 'info' : 'good'">{{
+                                    person.person_type === 'agent' ? 'Tech' : 'Customer'
+                                }}</Chip>
                             </td>
                             <td class="text-muted-foreground hidden px-4 py-2.5 @xl:table-cell">{{ person.email ?? '—' }}</td>
                             <td class="text-muted-foreground hidden px-4 py-2.5 @2xl:table-cell">

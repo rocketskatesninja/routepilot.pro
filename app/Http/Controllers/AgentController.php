@@ -27,7 +27,7 @@ class AgentController extends Controller
 
         $action->handle($request->validated(), (int) $user->tenant_id);
 
-        return back()->with('success', 'Agent added.');
+        return back()->with('success', 'Tech added.');
     }
 
     public function update(UpdateAgentRequest $request, User $agent, UpdateAgent $action): RedirectResponse
@@ -43,7 +43,7 @@ class AgentController extends Controller
             AuditLog::record($request->user(), 'agent.privilege_changed', $agent, ['from' => $before, 'to' => $after]);
         }
 
-        return back()->with('success', 'Agent updated.');
+        return back()->with('success', 'Tech updated.');
     }
 
     public function destroy(Request $request, User $agent, UnassignAgentPlans $unassign): RedirectResponse
@@ -55,7 +55,7 @@ class AgentController extends Controller
         $unassign->handle($agent); // their routes would otherwise keep filling with stops nobody works
         $agent->delete();
 
-        return back()->with('success', 'Agent removed.');
+        return back()->with('success', 'Tech removed.');
     }
 
     /**

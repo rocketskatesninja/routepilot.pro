@@ -31,7 +31,7 @@ class TenantContext
             ->selectRaw('assigned_agent_id, count(*) as n')->groupBy('assigned_agent_id')->pluck('n', 'assigned_agent_id');
 
         $techs = User::query()->where('tenant_id', $id)->where('role', 'agent')->where('is_active', true)->orderBy('first_name')->get()
-            ->map(fn (User $a): string => '- '.AssistantTool::link('agent', $a->id, $a->displayName()).($a->isAgentPlus() ? ' (Agent Plus)' : '')
+            ->map(fn (User $a): string => '- '.AssistantTool::link('agent', $a->id, $a->displayName()).($a->isAgentPlus() ? ' (Tech+)' : '')
                 .', '.(int) ($plans[$a->id] ?? 0).' active plans')
             ->join("\n");
 

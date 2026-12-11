@@ -44,15 +44,15 @@ class DailyOpsChecks
         // The counts are OpsSignals', the same ones the dashboard's Advisories read.
         $checks = [
             ['unassigned_pools', 'Unassigned pools', $count = OpsSignals::unassignedPools()->count(),
-                $n($count, 'pool has', 'pools have').' an active plan but no assigned agent.', '/schedule'],
+                $n($count, 'pool has', 'pools have').' an active plan but no assigned tech.', '/schedule'],
             ['no_routes_tomorrow', 'No routes tomorrow', OpsSignals::nothingTomorrow() ? 1 : 0,
                 'No stops are scheduled for tomorrow. Open the schedule and press Generate.', '/schedule'],
             ['overdue_balances', 'Overdue balances', $count = $billing ? OpsSignals::overdueCustomers()->count() : 0,
                 $n($count, 'customer has a bill', 'customers have bills').' past due.', '/balances'],
             ['stale_chemistry', 'Stale chemistry', $count = OpsSignals::untestedPools()->count(),
                 $n($count, "pool hasn't", "pools haven't").' been tested in over 2 weeks.', '/pools'],
-            ['idle_agents', 'Idle agents', $count = OpsSignals::idleTechs($tenantId)->count(),
-                $count.' active '.($count === 1 ? 'agent has' : 'agents have').' no stops scheduled today.', '/schedule'],
+            ['idle_agents', 'Idle techs', $count = OpsSignals::idleTechs($tenantId)->count(),
+                $count.' active '.($count === 1 ? 'tech has' : 'techs have').' no stops scheduled today.', '/schedule'],
             // MarkMissedStops marks them just before these checks run.
             ['missed_stops', 'Missed stops', $count = OpsSignals::missedYesterday()->count(),
                 $n($count, 'stop', 'stops').' from yesterday '.($count === 1 ? 'was' : 'were').' never finished or skipped.', '/schedule?date='.$yesterday],

@@ -31,7 +31,7 @@ const billing = useCustomerBilling();
 </script>
 
 <template>
-    <FormField label="Agent" :for="`${idPrefix}_agent`"
+    <FormField label="Tech" :for="`${idPrefix}_agent`"
         ><Select :id="`${idPrefix}_agent`" v-model="form.assigned_agent_id" class="w-64 max-w-full">
             <option value="">Unassigned</option>
             <option v-for="a in agents" :key="a.id" :value="a.id">{{ a.name }}</option>

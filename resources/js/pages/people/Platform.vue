@@ -84,7 +84,7 @@ const breadcrumbs: BreadcrumbItem[] = [{ title: 'People', href: '/people' }];
 
 const tabs = [
     { key: 'tenants', label: 'Tenants' },
-    { key: 'agents', label: 'Agents' },
+    { key: 'agents', label: 'Techs' },
     { key: 'customers', label: 'Customers' },
 ] as const;
 

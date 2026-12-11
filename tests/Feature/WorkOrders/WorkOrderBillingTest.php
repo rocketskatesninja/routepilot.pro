@@ -76,7 +76,7 @@ test('a work order carries a price, from the office form and from the field', fu
         ->and(billingDetail($this->admin, $this->order)['price'])->toBe('85.00');
 });
 
-test('once it\'s done, an admin is offered to bill it; Agent+ (who can\'t add charges) and open ones are not', function () {
+test('once it\'s done, an admin is offered to bill it; Tech+ (who can\'t add charges) and open ones are not', function () {
     expect(billingDetail($this->admin, $this->order)['can']['bill'])->toBeFalse(); // still open
 
     $this->actingAs($this->admin)->post("/work-orders/{$this->order->id}/done")->assertRedirect();

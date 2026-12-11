@@ -58,7 +58,7 @@ test('Requests counts requests waiting for an answer plus new website leads', fu
     expect(navCounts($this->admin)['requests'])->toBe(3);
 });
 
-test('Work orders counts your open ones, and for admins and Agent+ the unassigned too', function () {
+test('Work orders counts your open ones, and for admins and Tech+ the unassigned too', function () {
     $agentPlus = User::factory()->agent()->for($this->tenant)->create();
     $agentPlus->forceFill(['agent_plus' => true])->save();
     WorkOrder::factory()->for($this->tenant)->create(['assigned_to' => $this->admin->id]);

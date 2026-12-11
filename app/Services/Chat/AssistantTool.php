@@ -30,7 +30,7 @@ abstract class AssistantTool extends AiTool
     /** The most records one look-up lists. */
     protected const ROWS = 25;
 
-    /** Whether this person is offered the tool at all (role, Agent Plus, feature switches). */
+    /** Whether this person is offered the tool at all (role, Tech+, feature switches). */
     abstract public function availableTo(User $user): bool;
 
     /**
@@ -109,7 +109,7 @@ abstract class AssistantTool extends AiTool
     }
 
     /**
-     * The pools this person can see: the office (and an Agent Plus tech) sees
+     * The pools this person can see: the office (and an Tech+ tech) sees
      * the company's, a tech the ones on their active plans or that they've
      * visited, a customer their own. Archived pools are out.
      *
@@ -204,7 +204,7 @@ abstract class AssistantTool extends AiTool
         return implode(', ', array_filter($parts));
     }
 
-    /** A tech without Agent Plus sees only their own visits (as on the Reports page). */
+    /** A tech without Tech+ sees only their own visits (as on the Reports page). */
     protected function ownVisitsOnly(User $user): bool
     {
         return $user->isAgent() && ! $user->isAgentPlus();

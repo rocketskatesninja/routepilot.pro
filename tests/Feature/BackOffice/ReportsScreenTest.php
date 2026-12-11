@@ -120,7 +120,7 @@ test('the report panel names the service and carries the pool\'s own targets', f
         );
 });
 
-test('an agent sees only their own reports; an Agent+ sees everyone\'s', function () {
+test('an agent sees only their own reports; an Tech+ sees everyone\'s', function () {
     $mine = ServiceVisit::factory()->for($this->tenant)->for($this->pool)->create(['agent_id' => $this->agent->id, 'status' => 'completed', 'completed_at' => now()]);
     $theirs = ServiceVisit::factory()->for($this->tenant)->for($this->pool)->create([
         'agent_id' => User::factory()->agent()->for($this->tenant)->create()->id, 'status' => 'completed', 'completed_at' => now(),

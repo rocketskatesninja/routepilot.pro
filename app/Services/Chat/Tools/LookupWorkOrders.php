@@ -35,7 +35,7 @@ class LookupWorkOrders extends AssistantTool
         ];
     }
 
-    /** Office, and techs (the ones assigned to them unless Agent Plus, as on the Work orders page). */
+    /** Office, and techs (the ones assigned to them unless Tech+, as on the Work orders page). */
     public function availableTo(User $user): bool
     {
         return in_array($user->role, ['tenant_admin', 'agent'], true);

@@ -58,7 +58,7 @@ class OnboardingStatus
             ],
             [
                 'key' => 'agents',
-                'label' => 'Add your agents',
+                'label' => 'Add your techs',
                 'href' => route('people.index', ['type' => 'agent']),
                 'done' => User::query()->where('tenant_id', $tenant->id)->where('role', 'agent')->exists(),
                 'optional' => true,

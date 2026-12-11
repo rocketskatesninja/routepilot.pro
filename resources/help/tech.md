@@ -26,16 +26,16 @@ Open it with the phone icon (**Field app**) at the top of the page. It works off
 
 The schedule board for any day: your route and the other techs'. Use the arrows or **Today** to change the day.
 
-- With Agent Plus, you can rearrange your own route (drag stops, or **Optimize order** for the shortest drive) and use **Skip stop** / **Unskip stop** on your own stops.
-- Without Agent Plus, ask the office to skip, move or reassign a stop.
+- With Tech+, you can rearrange your own route (drag stops, or **Optimize order** for the shortest drive) and use **Skip stop** / **Unskip stop** on your own stops.
+- Without Tech+, ask the office to skip, move or reassign a stop.
 
 ## Reports (/reports)
 
-Your finished visits (with Agent Plus, everyone's). Open one to see the water test, chemicals, parts, photos and notes, and to correct it (**Save**).
+Your finished visits (with Tech+, everyone's). Open one to see the water test, chemicals, parts, photos and notes, and to correct it (**Save**).
 
 ## Work orders (/work-orders)
 
-Repairs and one-off jobs assigned to you (with Agent Plus, all of them; **Mine** shows only yours). Open one to read the details, **Add note**, and mark it **Done** when it's finished.
+Repairs and one-off jobs assigned to you (with Tech+, all of them; **Mine** shows only yours). Open one to read the details, **Add note**, and mark it **Done** when it's finished.
 
 ## Your own settings
 

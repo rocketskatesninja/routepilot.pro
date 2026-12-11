@@ -14,7 +14,7 @@ use App\Policies\WorkOrderPolicy;
 /**
  * The numbers on the sidebar's links, for the company's staff:
  *  - Requests (admins): customer requests waiting for an answer + new website leads
- *  - Work orders: open ones assigned to you; admins and Agent+ also see the unassigned
+ *  - Work orders: open ones assigned to you; admins and Tech+ also see the unassigned
  *  - Reports (admins): reports filed since you last opened Reports
  * Each drops as the work gets done (or, for Reports, when you look).
  */

@@ -32,7 +32,7 @@ const breadcrumbs: BreadcrumbItem[] = [{ title: 'Schedule', href: '/schedule' }]
 const busy = ref(false);
 const dateInput = ref<HTMLInputElement | null>(null);
 
-// Admins manage every route; an Agent+ manages only their own.
+// Admins manage every route; an Tech+ manages only their own.
 const canManageRoute = (route: RouteCard): boolean => props.canManage || (props.manageAgentId !== null && route.agent_id === props.manageAgentId);
 const isBucket = (route: RouteCard) => route.agent_id === null;
 

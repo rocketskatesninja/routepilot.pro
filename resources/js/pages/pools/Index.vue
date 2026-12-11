@@ -74,7 +74,7 @@ const closePane = () => (form.value ? (form.value = null) : closeDrawer());
                             <SortableTh sort-key="customer" :active="props.sort">Customer</SortableTh>
                             <SortableTh sort-key="type" :active="props.sort" class="hidden @2xl:table-cell">Type</SortableTh>
                             <th class="hidden px-4 py-2 font-medium @md:table-cell">Cadence</th>
-                            <th class="hidden px-4 py-2 font-medium @xl:table-cell">Agent</th>
+                            <th class="hidden px-4 py-2 font-medium @xl:table-cell">Tech</th>
                         </template>
                         <template #row="{ item }">
                             <td class="px-4 py-2.5">

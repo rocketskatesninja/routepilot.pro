@@ -117,7 +117,7 @@ const signature = [
 
 // The rest of the platform — still benefit-first, in a compact grid.
 const features = [
-    { icon: Bell, title: 'Live route status', desc: 'See every truck in real time — per-stop badges and live map colors across all agents.' },
+    { icon: Bell, title: 'Live route status', desc: 'See every truck in real time — per-stop badges and live map colors across all techs.' },
     {
         icon: Banknote,
         title: 'Automated billing & autopay',

@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Services\PhotoService;
 
 /**
- * Update an agent's profile + the admin-controlled flags (active, Agent+).
+ * Update an agent's profile + the admin-controlled flags (active, Tech+).
  * Role/tenant are never changed here.
  */
 class UpdateAgent
