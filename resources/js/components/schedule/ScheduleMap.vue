@@ -201,7 +201,7 @@ watch(
                 <p class="max-w-xs text-xs">Add a Google Maps browser key to plot the day's routes here.</p>
             </template>
             <p v-else-if="allHidden" class="max-w-xs text-xs">{{ HIDDEN_NOTE }}</p>
-            <p v-else class="max-w-xs text-xs">No geocoded stops for this day. Stops appear once their pools have a service address.</p>
+            <p v-else class="max-w-xs text-xs">No stops to show on the map for this day. A stop appears once its pool has a service address.</p>
         </div>
     </div>
 </template>

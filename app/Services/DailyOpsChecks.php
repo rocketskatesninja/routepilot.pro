@@ -46,7 +46,7 @@ class DailyOpsChecks
             ['unassigned_pools', 'Unassigned pools', $count = OpsSignals::unassignedPools()->count(),
                 $n($count, 'pool has', 'pools have').' an active plan but no assigned agent.', '/schedule'],
             ['no_routes_tomorrow', 'No routes tomorrow', OpsSignals::nothingTomorrow() ? 1 : 0,
-                'No stops are scheduled for tomorrow. Open the schedule to materialize routes.', '/schedule'],
+                'No stops are scheduled for tomorrow. Open the schedule and press Generate.', '/schedule'],
             ['overdue_balances', 'Overdue balances', $count = $billing ? OpsSignals::overdueCustomers()->count() : 0,
                 $n($count, 'customer has a bill', 'customers have bills').' past due.', '/balances'],
             ['stale_chemistry', 'Stale chemistry', $count = OpsSignals::untestedPools()->count(),

@@ -102,7 +102,7 @@ onMounted(async () => {
         <EmptyState v-else class="border-border bg-muted/30 min-h-[200px] rounded-lg border border-dashed px-6">
             <template #icon><MapPin class="size-6 opacity-50" /></template>
             <p v-if="!data.maps_key">Maps aren't configured yet — add a Google Maps browser key to plot today's routes here.</p>
-            <p v-else>No geocoded stops scheduled today. Stops appear once their pools have a service address.</p>
+            <p v-else>No stops to show on the map today. A stop appears once its pool has a service address.</p>
         </EmptyState>
     </div>
 </template>
