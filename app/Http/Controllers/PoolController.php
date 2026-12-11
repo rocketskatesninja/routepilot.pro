@@ -42,9 +42,9 @@ class PoolController extends Controller
 
         $query = Pool::query()
             ->with([
-                'customer:id,first_name,last_name,photo_path',
+                'customer:id,first_name,last_name',
                 'serviceLocation:id,pool_id,city',
-                'subscriptions' => fn ($q) => $q->where('status', 'active')->with('agent:id,first_name,last_name,avatar_path'),
+                'subscriptions' => fn ($q) => $q->where('status', 'active')->with('agent:id,first_name,last_name'),
                 'latestReading',
             ])
             ->when($search !== '', fn ($q) => $q->where('name', 'like', '%'.$search.'%'));
@@ -164,11 +164,9 @@ class PoolController extends Controller
             'type' => $pool->type,
             'sanitizer' => $pool->sanitizer_type,
             'customer' => $pool->customer?->displayName() ?? '—',
-            'customer_photo' => $this->photoUrl($pool->customer?->getAttribute('photo_path')),
             'city' => $pool->serviceLocation?->getAttribute('city'),
             'cadence' => $sub === null ? null : $sub->scheduleLabel().($pool->subscriptions->count() > 1 ? ' +'.($pool->subscriptions->count() - 1).' more' : ''),
             'agent' => $sub !== null ? ($sub->agent?->displayName() ?? '—') : null,
-            'agent_photo' => $sub?->agent !== null ? $this->photoUrl($sub->agent->getAttribute('avatar_path')) : null,
             'health' => $health,
         ];
     }

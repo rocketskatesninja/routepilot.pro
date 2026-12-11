@@ -40,9 +40,7 @@ interface VisitRow {
     pool: string | null;
     pool_photo: string | null;
     customer: string | null;
-    customer_photo: string | null;
     agent: string | null;
-    agent_photo: string | null;
 }
 
 interface Reading {
@@ -249,18 +247,9 @@ const canField = computed(() => ['agent', 'tenant_admin'].includes(usePage<Share
                                     <span>{{ item.pool }}</span>
                                 </div>
                             </td>
-                            <td class="text-muted-foreground hidden px-4 py-2.5 @sm:table-cell">
-                                <div class="flex items-center gap-2">
-                                    <EntityAvatar :src="item.customer_photo" type="person" :name="item.customer" size="sm" shape="circle" />
-                                    <span>{{ item.customer }}</span>
-                                </div>
-                            </td>
-                            <td class="text-muted-foreground hidden px-4 py-2.5 @lg:table-cell">
-                                <div class="flex items-center gap-2">
-                                    <EntityAvatar :src="item.agent_photo" type="person" :name="item.agent" size="sm" shape="circle" />
-                                    <span>{{ item.agent }}</span>
-                                </div>
-                            </td>
+                            <!-- A row pictures what it's about (the pool); the people on it are names. -->
+                            <td class="text-muted-foreground hidden px-4 py-2.5 @sm:table-cell">{{ item.customer }}</td>
+                            <td class="text-muted-foreground hidden px-4 py-2.5 @lg:table-cell">{{ item.agent }}</td>
                         </template>
                         <template #empty>
                             <FileText class="mx-auto mb-2 size-6 opacity-50" />

@@ -7,11 +7,9 @@ export interface PoolRow {
     type: string;
     sanitizer: string;
     customer: string;
-    customer_photo: string | null;
     city: string | null;
     cadence: string | null;
     agent: string | null;
-    agent_photo: string | null;
     health: Health | null;
 }
 

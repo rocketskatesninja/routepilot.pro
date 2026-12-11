@@ -19,7 +19,7 @@ const role = computed(() => (page.props.auth?.role as string) ?? '');
 
 const groups = computed<{ label?: string; items: NavItem[] }[]>(() => {
     const own: NavItem[] = [
-        { title: 'Profile', href: '/settings/profile' },
+        { title: 'Your profile', href: '/settings/profile' },
         { title: 'Password', href: '/settings/password' },
         // 2FA enrollment is staff-only (super_admin / tenant_admin / agent).
         ...(role.value !== 'customer' ? [{ title: 'Two-factor', href: '/settings/two-factor' }] : []),

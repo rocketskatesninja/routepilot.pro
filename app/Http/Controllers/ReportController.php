@@ -51,7 +51,7 @@ class ReportController extends Controller
                     ->where('name', 'like', NameSearch::like($search))
                     ->orWhereHas('customer', fn ($c) => NameSearch::person($c, $search))))
                 ->orWhereHas('agent', fn ($a) => NameSearch::person($a, $search))))
-            ->with(['pool:id,name,customer_id,photo_path', 'pool.customer:id,first_name,last_name,photo_path', 'agent:id,first_name,last_name,avatar_path']);
+            ->with(['pool:id,name,customer_id,photo_path', 'pool.customer:id,first_name,last_name', 'agent:id,first_name,last_name']);
 
         // Relation columns sort via correlated subqueries — no joins, so the
         // tenant scope's `tenant_id` stays unambiguous.
@@ -78,9 +78,7 @@ class ReportController extends Controller
                 'pool' => $v->pool?->name,
                 'pool_photo' => $this->photoUrl($v->pool?->getAttribute('photo_path')),
                 'customer' => $v->pool?->customer?->displayName(),
-                'customer_photo' => $this->photoUrl($v->pool?->customer?->getAttribute('photo_path')),
                 'agent' => $v->agent?->displayName(),
-                'agent_photo' => $this->photoUrl($v->agent?->getAttribute('avatar_path')),
             ]);
 
         $selected = null;

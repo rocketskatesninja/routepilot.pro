@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * The notifications page's Settings tab: this device (pop-ups on a computer,
+ * Settings › Notifications: this device (pop-ups on a computer,
  * real notifications on a phone), then one switch per type the user gets.
  */
 import EmailChoices from '@/components/EmailChoices.vue';
@@ -69,7 +69,7 @@ async function setPhone(_: string, on: boolean) {
                 @change="setComputer"
             >
                 <template #note>
-                    Only affects this computer. To get notifications on your phone, open this Settings tab on your phone and turn them on there.
+                    Only affects this computer. To get notifications on your phone, open this page on your phone and turn them on there.
                 </template>
             </EmailChoices>
         </section>

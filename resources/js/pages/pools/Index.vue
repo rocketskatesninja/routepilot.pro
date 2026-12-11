@@ -98,23 +98,13 @@ const closePane = () => (form.value ? (form.value = null) : closeDrawer());
                                     <span class="font-medium">{{ item.name }}</span>
                                 </div>
                             </td>
-                            <td class="text-muted-foreground px-4 py-2.5">
-                                <div class="flex items-center gap-2">
-                                    <EntityAvatar :src="item.customer_photo" type="person" :name="item.customer" size="sm" shape="circle" />
-                                    <span>{{ item.customer }}</span>
-                                </div>
-                            </td>
+                            <!-- A row pictures what it's about (the pool); the people on it are names. -->
+                            <td class="text-muted-foreground px-4 py-2.5">{{ item.customer }}</td>
                             <td class="text-muted-foreground hidden px-4 py-2.5 @2xl:table-cell">
                                 {{ POOL_TYPES[item.type] ?? item.type }}
                             </td>
-                            <td class="text-muted-foreground hidden px-4 py-2.5 @md:table-cell">{{ item.cadence ?? '—' }}</td>
-                            <td class="text-muted-foreground hidden px-4 py-2.5 @xl:table-cell">
-                                <div v-if="item.agent" class="flex items-center gap-2">
-                                    <EntityAvatar :src="item.agent_photo" type="person" :name="item.agent" size="sm" shape="circle" />
-                                    <span>{{ item.agent }}</span>
-                                </div>
-                                <span v-else>—</span>
-                            </td>
+                            <td class="text-muted-foreground hidden px-4 py-2.5 whitespace-nowrap @md:table-cell">{{ item.cadence ?? '—' }}</td>
+                            <td class="text-muted-foreground hidden px-4 py-2.5 @xl:table-cell">{{ item.agent ?? '—' }}</td>
                         </template>
                         <template #empty>
                             <Waves class="mx-auto mb-2 size-6 opacity-50" />
