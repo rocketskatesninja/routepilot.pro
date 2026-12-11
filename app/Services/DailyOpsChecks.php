@@ -15,14 +15,13 @@ use App\Notifications\ServiceReminder;
 use App\Support\EmailPreferences;
 use App\Support\OpsSignals;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Notification;
 
 /**
  * Proactive operational checks for one tenant — the un-reactive half of the
  * notification system. Run nightly by the DailyOpsAlerts command (tenant_id is
  * already bound, so the global TenantScope handles isolation). Each check is a
- * single aggregate query; a non-zero result alerts the tenant's admins via the
- * in-app bell (OpsAlert, preference-gated). A check that finds nothing is silent.
+ * single aggregate query; a non-zero result is a standing alert in the admins'
+ * in-app bell (OpsAlert, preference-gated), cleared once the check finds nothing.
  *
  * @return int the number of distinct alerts raised (for the command's summary)
  */
@@ -61,10 +60,9 @@ class DailyOpsChecks
 
         $alerts = 0;
         foreach ($checks as [$kind, $title, $count, $body, $url]) {
-            if ($count > 0) {
-                Notification::send($admins, new OpsAlert($kind, $title, $body, $url));
-                $alerts++;
-            }
+            $alert = $count > 0 ? new OpsAlert($kind, $title, $body, $url) : null;
+            $admins->each(fn (User $admin) => $this->keepStanding($admin, $kind, $alert));
+            $alerts += $alert !== null ? 1 : 0;
         }
 
         // Customer-facing reminders (one per affected homeowner, not per tenant).
@@ -72,6 +70,24 @@ class DailyOpsChecks
         $alerts += $billing ? $this->overdueCustomerBalances() : 0;
 
         return $alerts;
+    }
+
+    /**
+     * An admin's bell holds one alert of each kind, not one a day. Nothing new to
+     * say: yesterday's stays as it is (read stays read). Something changed: it is
+     * replaced and unread again. The problem is gone: so is the alert.
+     */
+    private function keepStanding(User $admin, string $kind, ?OpsAlert $alert): void
+    {
+        $standing = $admin->notifications()->where('type', OpsAlert::class)->where('data->kind', $kind)->get();
+        if ($alert !== null && $standing->count() === 1 && $standing->first()?->data == $alert->toArray($admin)) {
+            return;
+        }
+
+        $standing->each->delete();
+        if ($alert !== null) {
+            $admin->notify($alert);
+        }
     }
 
     /**
