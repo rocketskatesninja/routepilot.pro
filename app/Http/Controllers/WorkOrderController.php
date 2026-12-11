@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Models\WorkOrder;
 use App\Models\WorkOrderComment;
 use App\Policies\WorkOrderPolicy;
+use App\Support\NameSearch;
 use App\Support\OptionLists;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,12 +39,20 @@ class WorkOrderController extends Controller
         $runsTheList = WorkOrderPolicy::runsTheList($user);
         $status = $request->string('status')->toString() === 'done' ? 'done' : 'open';
         $mine = $runsTheList && $request->boolean('mine');
+        $search = trim((string) $request->string('search'));
 
         $query = WorkOrder::query()
             ->with(['pool:id,name,customer_id', 'pool.customer:id,first_name,last_name', 'assignee:id,first_name,last_name'])
             ->where('status', $status)
             ->visibleTo($user)
-            ->when($mine, fn ($q) => $q->where('assigned_to', $user->id));
+            ->when($mine, fn ($q) => $q->where('assigned_to', $user->id))
+            // Search by title, pool, customer or the person it's assigned to.
+            ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q
+                ->where('title', 'like', NameSearch::like($search))
+                ->orWhereHas('pool', fn ($p) => $p->where(fn ($p) => $p
+                    ->where('name', 'like', NameSearch::like($search))
+                    ->orWhereHas('customer', fn ($c) => NameSearch::person($c, $search))))
+                ->orWhereHas('assignee', fn ($a) => NameSearch::person($a, $search))));
 
         // Sortable columns. Unsorted, open orders put the pressing ones first and done ones the
         // latest first. "date" is the Due column on open orders and the Done column on finished
@@ -90,6 +99,7 @@ class WorkOrderController extends Controller
             'orders' => $orders,
             'selected' => $selected,
             'status' => $status,
+            'filters' => ['search' => $search],
             'sort' => $sort,
             'mine' => $mine,
             'runsTheList' => $runsTheList,

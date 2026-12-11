@@ -143,11 +143,7 @@ class PersonListBuilder
 
     private function whereName(Builder $query, string $search): Builder
     {
-        // Token-per-word match across first/last — portable (no SQL CONCAT).
-        foreach (array_filter(explode(' ', trim($search))) as $token) {
-            $like = '%'.$token.'%';
-            $query->where(fn (Builder $q) => $q->where('first_name', 'like', $like)->orWhere('last_name', 'like', $like));
-        }
+        NameSearch::person($query, $search);
 
         return $query;
     }

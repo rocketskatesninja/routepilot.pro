@@ -20,7 +20,7 @@ import { telLink } from '@/lib/links';
 import { cap, monthYear } from '@/lib/portal';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { Building2, LogIn, Mail, Pencil, Plus, Users } from '@lucide/vue';
+import { Building2, LogIn, Mail, Pencil, Plus, SearchX, Users } from '@lucide/vue';
 import { computed, reactive, ref, watch } from 'vue';
 
 type PlatformType = 'tenants' | 'agents' | 'customers';
@@ -291,8 +291,14 @@ function closePane() {
                                 </tr>
                                 <tr v-if="props.people.data.length === 0">
                                     <td :colspan="email.open ? 4 : 3" class="text-muted-foreground px-4 py-10 text-center">
-                                        <Users class="mx-auto mb-2 size-6 opacity-50" />
-                                        Nobody here.
+                                        <template v-if="props.filters.search">
+                                            <SearchX class="mx-auto mb-2 size-6 opacity-50" />
+                                            No matches for “{{ props.filters.search }}”.
+                                        </template>
+                                        <template v-else>
+                                            <Users class="mx-auto mb-2 size-6 opacity-50" />
+                                            Nobody here.
+                                        </template>
                                     </td>
                                 </tr>
                             </tbody>

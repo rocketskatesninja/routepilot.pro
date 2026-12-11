@@ -2,6 +2,7 @@
 import Pagination from '@/components/Pagination.vue';
 import { useFitRows } from '@/composables/useFitRows';
 import type { Paginated } from '@/types/pagination';
+import { SearchX } from '@lucide/vue';
 import { computed } from 'vue';
 
 /**
@@ -9,6 +10,8 @@ import { computed } from 'vue';
  * (owns the row-fit measurement), a clickable selectable row per item, an
  * empty-state row, and the pager. Pages supply only the header cells (#head),
  * the per-row cells (#row="{ item }"), and the empty message (#empty).
+ * Pages with a search box pass the search the list was filtered by: when it
+ * finds nothing the table says so, instead of the page's "nothing yet" message.
  * With v-model:checked, each row gets a tick box (and the header a tick-all for
  * the page) so the page can act on several at once.
  * The box is a size container: pages show their less important columns with
@@ -22,6 +25,7 @@ const props = defineProps<{
     rowKey: (item: T) => string | number;
     selectedKey?: string | number | null;
     checked?: (string | number)[];
+    search?: string;
 }>();
 
 const emit = defineEmits<{ select: [T]; 'update:checked': [(string | number)[]] }>();
@@ -84,7 +88,11 @@ const { listRef } = useFitRows(
                     </tr>
                     <tr v-if="meta.data.length === 0">
                         <td :colspan="columns + (ticking ? 1 : 0)" class="text-muted-foreground px-4 py-10 text-center">
-                            <slot name="empty" />
+                            <template v-if="search">
+                                <SearchX class="mx-auto mb-2 size-6 opacity-50" />
+                                No matches for “{{ search }}”.
+                            </template>
+                            <slot v-else name="empty" />
                         </td>
                     </tr>
                 </tbody>

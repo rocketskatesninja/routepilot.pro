@@ -236,6 +236,7 @@ function destroyService() {
                 <template #list>
                     <ListTable
                         :meta="props.services"
+                        :search="props.filters.search"
                         :columns="5"
                         :row-key="(s) => s.id"
                         :selected-key="props.selected?.id ?? null"

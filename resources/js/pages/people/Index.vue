@@ -218,6 +218,7 @@ function closeDrawer() {
                 <template #list>
                     <ListTable
                         :meta="props.people"
+                        :search="props.filters.search"
                         :columns="email.open ? 8 : 7"
                         :row-key="(p) => `${p.person_type}-${p.id}`"
                         :selected-key="selectedKey"

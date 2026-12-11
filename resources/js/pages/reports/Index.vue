@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useInventoryTracking } from '@/composables/useInventoryTracking';
+import { useListSearch } from '@/composables/useListSearch';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { targetsFor } from '@/lib/chemistry';
 import { partLabel } from '@/lib/field/chemicals';
@@ -89,6 +90,7 @@ const props = defineProps<{
     selected: VisitDetail | null;
     chemicals: { id: number; name: string; unit: string }[]; // what the edit form picks from
     parts: { id: number; name: string; part_number: string | null }[]; // likewise, repair parts
+    filters: { search: string };
     sort: { key: string; dir: string };
 }>();
 
@@ -96,6 +98,8 @@ const tracking = useInventoryTracking();
 const partOptions = computed(() => props.parts.map((c) => ({ id: c.id, name: partLabel(c) })));
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Reports', href: '/reports' }];
+
+const { search } = useListSearch(props.filters.search);
 
 const open = (id: number) => visitQuery({ selected: id });
 const closeDrawer = () => visitQuery({ selected: undefined });
@@ -208,8 +212,9 @@ const canField = computed(() => ['agent', 'tenant_admin'].includes(usePage<Share
     <Head title="Reports" />
 
     <AppLayout :breadcrumbs="breadcrumbs" :meta="`${props.visits.total} completed visits`">
-        <template v-if="canField" #actions>
-            <Button as-child size="sm" title="New report">
+        <template #actions>
+            <Input v-model="search" type="search" placeholder="Search reports…" class="h-9 min-w-0 flex-1 sm:w-44 sm:flex-none lg:w-56" />
+            <Button v-if="canField" as-child size="sm" title="New report">
                 <Link href="/field?new=1"><Plus class="size-4 sm:mr-1" /><span class="hidden sm:inline">New report</span></Link>
             </Button>
         </template>
@@ -224,6 +229,7 @@ const canField = computed(() => ['agent', 'tenant_admin'].includes(usePage<Share
                 <template #list>
                     <ListTable
                         :meta="props.visits"
+                        :search="props.filters.search"
                         :columns="4"
                         :row-key="(v) => v.id"
                         :selected-key="props.selected?.id ?? null"

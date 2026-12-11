@@ -62,6 +62,7 @@ const closePane = () => (form.value ? (form.value = null) : closeDrawer());
                 <template #list>
                     <ListTable
                         :meta="props.pools"
+                        :search="props.filters.search"
                         :columns="6"
                         :row-key="(p) => p.id"
                         :selected-key="props.selected?.id ?? null"

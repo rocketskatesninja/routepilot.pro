@@ -269,6 +269,7 @@ function submitAdjust() {
                 <template #list>
                     <ListTable
                         :meta="props.items"
+                        :search="props.filters.search"
                         :columns="tracking ? 4 : billing ? 3 : 2"
                         :row-key="(i) => i.id"
                         :selected-key="props.selected?.id ?? null"

@@ -5,6 +5,8 @@ import ListTable from '@/components/ListTable.vue';
 import MasterDetail from '@/components/MasterDetail.vue';
 import Chip from '@/components/pane/Chip.vue';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { useListSearch } from '@/composables/useListSearch';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { visitQuery } from '@/lib/listQuery';
 import { formatDay } from '@/lib/utils';
@@ -18,6 +20,7 @@ import { computed, ref, watch } from 'vue';
 const props = defineProps<{
     tab: 'requests' | 'leads';
     status: 'open' | 'closed';
+    filters: { search: string };
     rows: Paginated<RequestRow | LeadRow>;
     selected: RequestDetail | LeadDetail | null;
     counts: { requests: number; leads: number };
@@ -31,15 +34,12 @@ const leadRows = computed(() => props.rows as Paginated<LeadRow>);
 const request = computed(() => (props.tab === 'requests' ? (props.selected as RequestDetail | null) : null));
 const lead = computed(() => (props.tab === 'leads' ? (props.selected as LeadDetail | null) : null));
 
+const { search } = useListSearch(props.filters.search);
+
 // The URL keeps only what differs from the defaults (requests tab, "To do").
-const visit = (tab: string, status: string, selected?: number, keep = true) =>
-    router.get(
-        '/inbox',
-        { tab: tab === 'leads' ? tab : undefined, status: status === 'closed' ? status : undefined, selected },
-        { preserveState: keep, preserveScroll: keep },
-    );
-const setTab = (tab: string) => visit(tab, 'open', undefined, false);
-const setStatus = (status: string) => visit(props.tab, status);
+// Changing tab starts that list fresh (no search); To do / Done keeps the search.
+const setTab = (tab: string) => router.get('/inbox', { tab: tab === 'leads' ? tab : undefined }, { preserveState: false });
+const setStatus = (status: string) => visitQuery({ status: status === 'closed' ? status : undefined, page: undefined, selected: undefined });
 const open = (id: number) => visitQuery({ selected: id });
 // Esc / the pane's close button: an open form first, then the pane itself.
 const pane = ref<{ closeForm: () => boolean } | null>(null);
@@ -90,6 +90,12 @@ const tabs = computed(() => [
             <Button v-if="ticked.length" size="sm" variant="outline" class="text-red-600 hover:text-red-600 dark:text-red-400" @click="remove(ticked)"
                 ><Trash2 class="mr-1 size-3.5" /> Delete {{ ticked.length }} selected</Button
             >
+            <Input
+                v-model="search"
+                type="search"
+                :placeholder="props.tab === 'leads' ? 'Search leads…' : 'Search requests…'"
+                class="h-9 min-w-0 flex-1 sm:w-44 sm:flex-none lg:w-56"
+            />
             <div class="border-input flex rounded-md border p-0.5">
                 <button
                     v-for="s in ['open', 'closed']"
@@ -115,6 +121,7 @@ const tabs = computed(() => [
                     <ListTable
                         v-if="props.tab === 'requests'"
                         :meta="requestRows"
+                        :search="props.filters.search"
                         :columns="4"
                         v-model:checked="ticked"
                         :row-key="(r) => r.id"
@@ -151,6 +158,7 @@ const tabs = computed(() => [
                     <ListTable
                         v-else
                         :meta="leadRows"
+                        :search="props.filters.search"
                         :columns="4"
                         v-model:checked="ticked"
                         :row-key="(l) => l.id"

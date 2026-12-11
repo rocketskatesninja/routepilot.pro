@@ -16,6 +16,7 @@ use App\Models\Pool;
 use App\Models\ServiceVisit;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Support\NameSearch;
 use App\Support\NavCounts;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -39,9 +40,17 @@ class ReportController extends Controller
             NavCounts::sawReports($user); // clears the sidebar's Reports number
         }
 
+        $search = trim((string) $request->string('search'));
+
         $query = ServiceVisit::query()
             ->where('status', 'completed')
             ->when($ownOnly, fn ($q) => $q->where('agent_id', $user?->id))
+            // Search by pool, customer or tech.
+            ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q
+                ->whereHas('pool', fn ($p) => $p->where(fn ($p) => $p
+                    ->where('name', 'like', NameSearch::like($search))
+                    ->orWhereHas('customer', fn ($c) => NameSearch::person($c, $search))))
+                ->orWhereHas('agent', fn ($a) => NameSearch::person($a, $search))))
             ->with(['pool:id,name,customer_id,photo_path', 'pool.customer:id,first_name,last_name,photo_path', 'agent:id,first_name,last_name,avatar_path']);
 
         // Relation columns sort via correlated subqueries — no joins, so the
@@ -118,6 +127,7 @@ class ReportController extends Controller
             'selected' => $selected,
             // What the edit form picks chemicals and parts from (only needed with a report open).
             ...$this->pickers($selected !== null),
+            'filters' => ['search' => $search],
             'sort' => $sort,
         ]);
     }

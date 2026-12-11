@@ -16,6 +16,7 @@ import SortableTh from '@/components/SortableTh.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCustomerBilling } from '@/composables/useCustomerBilling';
+import { useListSearch } from '@/composables/useListSearch';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { billWorkOrderLink, customerLink, poolLink, reportLink } from '@/lib/links';
 import { visitQuery } from '@/lib/listQuery';
@@ -68,6 +69,7 @@ const props = defineProps<{
     orders: Paginated<OrderRow>;
     selected: OrderDetail | null;
     status: 'open' | 'done';
+    filters: { search: string };
     sort: { key: string; dir: string };
     mine: boolean;
     runsTheList: boolean;
@@ -79,6 +81,8 @@ const props = defineProps<{
 const billing = useCustomerBilling();
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Work orders', href: '/work-orders' }];
+
+const { search } = useListSearch(props.filters.search);
 
 // The URL keeps only what differs from the defaults (open, everyone's).
 const setStatus = (status: string) => visitQuery({ status: status === 'done' ? 'done' : undefined, page: undefined, selected: undefined });
@@ -176,6 +180,7 @@ function addNote() {
 
     <AppLayout :breadcrumbs="breadcrumbs" :meta="`${props.orders.total} ${props.status === 'done' ? 'done' : 'open'}`">
         <template #actions>
+            <Input v-model="search" type="search" placeholder="Search work orders…" class="h-9 min-w-0 flex-1 sm:w-44 sm:flex-none lg:w-56" />
             <div class="border-input flex rounded-md border p-0.5">
                 <button
                     v-for="s in ['open', 'done']"
@@ -205,6 +210,7 @@ function addNote() {
                 <template #list>
                     <ListTable
                         :meta="props.orders"
+                        :search="props.filters.search"
                         :columns="3"
                         :row-key="(o) => o.id"
                         :selected-key="props.selected?.id ?? null"

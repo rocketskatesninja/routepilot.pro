@@ -9,6 +9,7 @@ use App\Models\Pool;
 use App\Models\ServiceRequest;
 use App\Models\ServiceSubscription;
 use App\Models\Tenant;
+use App\Support\NameSearch;
 use App\Support\OptionLists;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -40,10 +41,18 @@ class InboxController extends Controller
         $tab = $request->string('tab')->toString() === 'leads' ? 'leads' : 'requests';
         $status = $request->string('status')->toString() === 'closed' ? 'closed' : 'open';
         $selectedId = $request->integer('selected');
+        $search = trim((string) $request->string('search'));
+        $like = NameSearch::like($search);
 
         if ($tab === 'requests') {
             $rows = $this->requests()
                 ->whereIn('status', $status === 'open' ? ['pending'] : ['approved', 'declined'])
+                // Search by customer, pool, service or what they wrote.
+                ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q
+                    ->where('message', 'like', $like)
+                    ->orWhereHas('customer', fn ($c) => NameSearch::person($c, $search))
+                    ->orWhereHas('pool', fn ($p) => $p->where('name', 'like', $like))
+                    ->orWhereHas('serviceType', fn ($s) => $s->where('name', 'like', $like))))
                 ->paginate($this->perPage($request))->withQueryString()
                 ->through(fn (ServiceRequest $r): array => $this->requestRow($r));
             $selected = $selectedId > 0 ? $this->requests()->find($selectedId) : null;
@@ -51,6 +60,10 @@ class InboxController extends Controller
         } else {
             $rows = Lead::query()->with('serviceType:id,name')->latest('id')
                 ->whereIn('status', $status === 'open' ? ['new', 'contacted'] : ['converted', 'archived'])
+                // Search by name, email, phone or what they wrote.
+                ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q
+                    ->where('name', 'like', $like)->orWhere('email', 'like', $like)
+                    ->orWhere('phone', 'like', $like)->orWhere('message', 'like', $like)))
                 ->paginate($this->perPage($request))->withQueryString()
                 ->through(fn (Lead $l): array => $this->leadRow($l));
             $selected = $selectedId > 0 ? Lead::query()->with(['serviceType', 'customer'])->find($selectedId) : null;
@@ -60,6 +73,7 @@ class InboxController extends Controller
         return Inertia::render('inbox/Index', [
             'tab' => $tab,
             'status' => $status,
+            'filters' => ['search' => $search],
             'rows' => $rows,
             'selected' => $detail,
             'counts' => [
