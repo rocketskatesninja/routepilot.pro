@@ -22,7 +22,7 @@ import { type BreadcrumbItem } from '@/types';
 import { type Paginated } from '@/types/pagination';
 import { type AgentDetail, type CustomerDetail, type PersonRow } from '@/types/people';
 import { Head, usePage } from '@inertiajs/vue3';
-import { Download, FileSpreadsheet, FileText, HardHat, Mail, UserPlus, Users } from '@lucide/vue';
+import { Download, FileSpreadsheet, FileText, HardHat, Mail, Plus, UserPlus, Users } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 
 const props = defineProps<{
@@ -170,12 +170,17 @@ function closeDrawer() {
 
         <template #actions>
             <Input v-model="search" type="search" placeholder="Search people…" class="h-9 min-w-0 flex-1 sm:w-40 sm:flex-none lg:w-52" />
-            <Button v-if="props.canManage" size="sm" title="New customer" @click="openForm('new-customer')">
-                <UserPlus class="size-4 sm:mr-1" /><span class="hidden sm:inline">Customer</span>
-            </Button>
-            <Button v-if="props.canManage" size="sm" variant="outline" title="New tech" @click="openForm('new-agent')">
-                <HardHat class="size-4 sm:mr-1" /><span class="hidden sm:inline">Tech</span>
-            </Button>
+            <DropdownMenu v-if="props.canManage">
+                <DropdownMenuTrigger as-child>
+                    <Button size="sm" title="Add a customer or a tech"
+                        ><Plus class="size-4 sm:mr-1" /><span class="hidden sm:inline">Add</span></Button
+                    >
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                    <DropdownMenuItem @select="openForm('new-customer')"><UserPlus class="mr-2 size-4" /> Customer</DropdownMenuItem>
+                    <DropdownMenuItem @select="openForm('new-agent')"><HardHat class="mr-2 size-4" /> Tech</DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
             <Button
                 v-if="props.canEmail"
                 size="sm"

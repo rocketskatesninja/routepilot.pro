@@ -148,12 +148,14 @@ const portalLogo = computed(() =>
             <Link
                 v-if="canField"
                 href="/field"
-                class="text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-2 transition-colors"
+                class="text-muted-foreground hover:bg-muted hover:text-foreground flex items-center gap-1.5 rounded-md p-2 transition-colors"
                 :class="{ 'bg-muted text-foreground': page.url.startsWith('/field') }"
                 title="Field app"
                 aria-label="Field app"
             >
                 <Smartphone class="size-5 md:size-7.5" />
+                <!-- Named on a wide screen with room to spare; the icon alone everywhere else. -->
+                <span v-if="!tight" class="hidden text-sm font-medium 2xl:inline">Field app</span>
             </Link>
             <button
                 v-if="isStaff"

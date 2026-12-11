@@ -684,7 +684,8 @@ async function runFlows(creds) {
 
     await step('The office adds a customer and their first pool', async () => {
         await goto(p, '/people');
-        await p.locator('button[title="New customer"]').click();
+        await p.locator('button[title="Add a customer or a tech"]').click();
+        await p.getByRole('menuitem', { name: 'Customer' }).click();
         await p.fill('#first_name', 'Hana');
         await p.fill('#last_name', 'Flowtest');
         await p.fill('#email', 'hana@example.test');
