@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Select } from '@/components/ui/select';
 import FormField from '@/components/FormField.vue';
-import EmailComposer from '@/components/EmailComposer.vue';
 import EntityAvatar from '@/components/EntityAvatar.vue';
 import MasterDetail from '@/components/MasterDetail.vue';
 import Chip from '@/components/pane/Chip.vue';
@@ -21,7 +20,10 @@ import { cap, monthYear } from '@/lib/portal';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { Building2, LogIn, Mail, Pencil, Plus, SearchX, Users } from '@lucide/vue';
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, reactive, ref, watch } from 'vue';
+
+// The email form brings the rich-text editor (the page's biggest download), so it loads when first opened.
+const EmailComposer = defineAsyncComponent(() => import('@/components/EmailComposer.vue'));
 
 type PlatformType = 'tenants' | 'agents' | 'customers';
 

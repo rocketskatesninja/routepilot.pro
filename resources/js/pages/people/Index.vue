@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Chip from '@/components/pane/Chip.vue';
-import EmailComposer from '@/components/EmailComposer.vue';
 import EntityAvatar from '@/components/EntityAvatar.vue';
 import ListTable from '@/components/ListTable.vue';
 import MasterDetail from '@/components/MasterDetail.vue';
@@ -23,7 +22,10 @@ import { type Paginated } from '@/types/pagination';
 import { type AgentDetail, type CustomerDetail, type PersonRow } from '@/types/people';
 import { Head, usePage } from '@inertiajs/vue3';
 import { Download, FileSpreadsheet, FileText, HardHat, Mail, Plus, UserPlus, Users } from '@lucide/vue';
-import { computed, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
+
+// The email form brings the rich-text editor (the page's biggest download), so it loads when first opened.
+const EmailComposer = defineAsyncComponent(() => import('@/components/EmailComposer.vue'));
 
 const props = defineProps<{
     people: Paginated<PersonRow>;
