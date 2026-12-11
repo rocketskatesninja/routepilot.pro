@@ -4,18 +4,12 @@ import DashboardStyleToggle from '@/components/dashboard/DashboardStyleToggle.vu
 import GettingStarted from '@/components/dashboard/GettingStarted.vue';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { compactEmpty, type LayoutItem } from '@/lib/dashboardLayout';
 import { type BreadcrumbItem, type Onboarding, type SharedData } from '@/types';
 import { Head, router, usePage } from '@inertiajs/vue3';
 import { Check, LayoutGrid, Monitor, Pencil, Plus, Smartphone } from '@lucide/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-interface LayoutItem {
-    i: string;
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-}
 interface PaletteWidget {
     key: string;
     label: string;
@@ -77,6 +71,10 @@ watch(
 );
 
 const activeLayout = computed(() => layouts.value[deviceMode.value]);
+// What's on screen: while not customizing, the phone stack closes up around widgets with nothing to show.
+const shownLayouts = computed(() =>
+    editing.value ? layouts.value : { ...layouts.value, mobile: compactEmpty(layouts.value.mobile, props.widgets) },
+);
 const mobileView = computed(() => deviceMode.value === 'mobile');
 const addable = computed(() => props.palette.filter((p) => !activeLayout.value.some((i) => i.i === p.key)));
 
@@ -236,8 +234,8 @@ onBeforeUnmount(() => {
                 <DashboardGrid
                     v-else
                     :key="deviceMode"
-                    :layout="activeLayout"
-                    :layouts="layouts"
+                    :layout="shownLayouts[deviceMode]"
+                    :layouts="shownLayouts"
                     :editing="editing"
                     :catalog="catalog"
                     :widgets="widgets"

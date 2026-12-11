@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import EmptyState from '@/components/EmptyState.vue';
 import { baseMapOptions, hqIcon, loadGoogleMaps } from '@/composables/useGoogleMap';
-import { MapPin } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
 
 interface StopMarker {
@@ -99,8 +98,7 @@ onMounted(async () => {
 <template>
     <div class="h-full">
         <div v-if="canMap" ref="mapEl" class="border-border h-full min-h-[200px] w-full overflow-hidden rounded-lg border"></div>
-        <EmptyState v-else class="border-border bg-muted/30 min-h-[200px] rounded-lg border border-dashed px-6">
-            <template #icon><MapPin class="size-6 opacity-50" /></template>
+        <EmptyState v-else class="p-0">
             <p v-if="!data.maps_key">Maps aren't configured yet — add a Google Maps browser key to plot today's routes here.</p>
             <p v-else>No stops to show on the map today. A stop appears once its pool has a service address.</p>
         </EmptyState>

@@ -1,16 +1,10 @@
 <script setup lang="ts">
+import { type LayoutItem } from '@/lib/dashboardLayout';
 import { GridItem, GridLayout } from 'grid-layout-plus';
 import { computed, onMounted, ref, watch } from 'vue';
 import DashboardWidgetCard from './DashboardWidgetCard.vue';
 import WidgetRenderer from './WidgetRenderer.vue';
 
-interface LayoutItem {
-    i: string;
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-}
 interface CatalogMeta {
     label: string;
     icon: string;
