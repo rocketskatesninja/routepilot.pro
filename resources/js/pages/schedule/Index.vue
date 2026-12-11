@@ -50,6 +50,8 @@ watch(
 // Every card, in screen order: the unassigned bucket first. All share one drag group,
 // so a stop dragged onto or off the bucket is un- or re-assigned.
 const cards = computed(() => (localUnassigned.value ? [localUnassigned.value, ...localRoutes.value] : localRoutes.value));
+// A day with techs on it but nothing to do: say how the schedule gets filled.
+const nothingPlanned = computed(() => cards.value.length > 0 && cards.value.every((route) => route.stops.length === 0));
 
 // Live sync: a route change reloads the day on screen (debounced); a tech's ping moves their dot.
 const page = usePage();
@@ -236,13 +238,20 @@ function pickPin(id: number) {
             <div class="flex w-full min-w-0 flex-col gap-3 overflow-y-auto lg:w-[36rem] lg:shrink-0">
                 <div v-if="cards.length === 0" class="text-muted-foreground flex flex-1 flex-col items-center justify-center gap-3 py-16 text-center">
                     <CalendarDays class="size-8 opacity-50" />
-                    <p>No routes scheduled for this day.</p>
+                    <p>Nothing is scheduled for this day.</p>
                     <Hint v-if="props.canManage" :text="generateHint">
                         <Button size="sm" variant="outline" :disabled="busy" @click="materialize"
-                            ><Sparkles class="mr-1 size-4" /> Generate from subscriptions</Button
+                            ><Sparkles class="mr-1 size-4" /> Generate from service plans</Button
                         >
                     </Hint>
                 </div>
+                <p v-else-if="nothingPlanned" class="text-muted-foreground px-1 text-sm">
+                    Nothing is scheduled for this day.
+                    <template v-if="props.canManage"
+                        ><strong class="text-foreground">Generate</strong> fills the schedule from your service plans; a day stays empty when no plan
+                        falls on it.</template
+                    >
+                </p>
 
                 <!-- A tech's route, or the unassigned bucket (dashed): dragging a stop there un-assigns it. -->
                 <div
