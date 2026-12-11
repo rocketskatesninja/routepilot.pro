@@ -30,7 +30,7 @@ Repairs and one-off jobs. **Add** a work order: **What needs doing**, **Details*
 
 ## Inventory (/inventory)
 
-Chemicals and repair parts. When the company counts its stock: **Update stock** with **Restocked**, **Used** or **Counted, now**; set a reorder level so low items are flagged. **Add** a new item, **Edit** it, or **Archive** what you no longer carry. If the company doesn't count stock (Company → Features), this page is just the list of chemicals (called **Chemicals** in the menu).
+Chemicals and repair parts. When the company counts its stock: **Update stock** with **Restocked**, **Used** or **Counted, now**; set a reorder level so low items are flagged. **Add** a new item, **Edit** it, or **Archive** what you no longer carry. If the company doesn't count stock (Settings → Company → Features), this page is just the list of chemicals (called **Chemicals** in the menu).
 
 ## Requests (/inbox)
 
@@ -65,23 +65,29 @@ The company's catalog of services (weekly cleaning, green-to-clean, filter clean
 
 ## Balances (/balances)
 
-Only when the company bills through RoutePilot (Company → Features). Who owes what, and every invoice. Open a customer to **Add charge** or **Record a payment**, **Download** an invoice as a PDF, or **Void this invoice**. Invoices are made automatically on the 1st of the month and emailed. **Export invoices** downloads them.
+Only when the company bills through RoutePilot (Settings → Company → Features). Who owes what, and every invoice. Open a customer to **Add charge** or **Record a payment**, **Download** an invoice as a PDF, or **Void this invoice**. Invoices are made automatically on the 1st of the month and emailed. **Export invoices** downloads them.
 
 ## Insights (/insights)
 
 Revenue over the last 12 months, completed visits over the last 12 weeks, money owed by how overdue it is, the top techs this month, and recent website leads.
 
-## Company (/company)
+## Settings (/company)
 
-Company settings, in tabs: **Profile** (name, logo, brand color, time zone), **Business address**, **Email** (send customer email from your own mail server: **Your own mail server (SMTP)**), **Features** (switch parts of RoutePilot on or off: customer billing, stock counting, the website, the assistant, showing prices to customers) and **Payments** (connect Stripe so customers can pay by card; shown when customer billing is on).
+One place for every setting, listed down the left: the company's (**Company**, **Subscription**) and your own (**Profile**, **Password**, **Two-factor**, **Appearance**, **Notifications**).
+
+**Company** has the company settings, in tabs: **Profile** (name, logo, brand color, time zone), **Business address**, **Email** (send customer email from your own mail server: **Your own mail server (SMTP)**), **Features** (switch parts of RoutePilot on or off: customer billing, stock counting, the website, the assistant, showing prices to customers) and **Payments** (connect Stripe so customers can pay by card; shown when customer billing is on).
+
+## Your own settings (/settings)
+
+Under Settings, below the company's: **Profile** (your name, email and photo), **Password**, **Two-factor** (two-step sign-in), **Appearance** (light or dark, Big view) and **Notifications** (which notifications you get, pop-ups on this computer, notifications on your phone).
 
 ## Subscription (/billing)
 
-The company's own RoutePilot plan: what it costs, the trial, and **Manage billing** to change the card or see RoutePilot invoices. Pools over the plan's included number are billed at renewal.
+Under Settings. The company's own RoutePilot plan: what it costs, the trial, and **Manage billing** to change the card or see RoutePilot invoices. Pools over the plan's included number are billed at renewal.
 
 ## Landing page (/company/landing)
 
-The company's public website: an editor with a live preview. Turn sections on or off, reorder them, and edit the text, images, services shown, FAQ and the chatbot. Only when the website is switched on (Company → Features).
+The company's public website: an editor with a live preview. Turn sections on or off, reorder them, and edit the text, images, services shown, FAQ and the chatbot. Only when the website is switched on (Settings → Company → Features).
 
 ## Your own settings
 

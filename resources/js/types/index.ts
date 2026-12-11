@@ -41,6 +41,7 @@ export interface NavItem {
     href: string;
     icon?: LucideIcon;
     isActive?: boolean;
+    also?: string[]; // other pages this menu item stands for (it stays lit on them and under them)
     badge?: number; // a count shown on the link (hidden at 0)
     note?: string; // a short muted word after the title ("offline"); the link is shown dimmed
 }

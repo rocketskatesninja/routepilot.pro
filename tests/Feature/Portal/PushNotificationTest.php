@@ -138,7 +138,7 @@ test('the job sends to each phone and forgets the ones the push service says are
     expect(PushSubscription::query()->pluck('endpoint')->all())->toBe(['https://fcm.googleapis.com/fcm/send/keep']);
 });
 
-test('the notifications page hands the phone the public key', function () {
-    $this->actingAs($this->admin)->get('/notifications')
+test('the notification settings page hands the phone the public key', function () {
+    $this->actingAs($this->admin)->get('/settings/notifications')
         ->assertInertia(fn ($page) => $page->where('pushKey', 'test-public-key'));
 });

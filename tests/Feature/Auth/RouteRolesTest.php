@@ -33,7 +33,7 @@ const SIGNED_IN_ROUTES = [
     'notifications/{id}', 'notifications/{id}/open', 'notifications/{id}/read', 'notifications/{id}/unread',
     'push-subscriptions', 'invoices/{invoice}/pdf',
     'confirm-password', 'verify-email', 'verify-email/{id}/{hash}', 'email/verification-notification',
-    'settings', 'settings/appearance', 'settings/password', 'settings/profile',
+    'settings', 'settings/appearance', 'settings/notifications', 'settings/password', 'settings/profile',
     'settings/two-factor', 'settings/two-factor/confirm', 'settings/two-factor/recovery-codes',
 ];
 

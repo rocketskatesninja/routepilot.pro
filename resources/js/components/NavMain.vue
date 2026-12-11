@@ -18,7 +18,9 @@ const strip = (url: string): string => {
     return path.length > 1 ? path.replace(/\/$/, '') : path;
 };
 const currentPath = computed(() => strip(page.url));
-const isActive = (href: string): boolean => currentPath.value === strip(href);
+const isActive = (item: NavItem): boolean =>
+    currentPath.value === strip(item.href) ||
+    (item.also ?? []).some((path) => currentPath.value === path || currentPath.value.startsWith(path + '/'));
 </script>
 
 <template>
@@ -29,7 +31,7 @@ const isActive = (href: string): boolean => currentPath.value === strip(href);
             <SidebarMenuItem v-for="item in items" :key="item.title">
                 <SidebarMenuButton
                     as-child
-                    :is-active="isActive(item.href)"
+                    :is-active="isActive(item)"
                     :tooltip="item.badge ? `${item.title} (${item.badge})` : item.note ? `${item.title} (${item.note})` : item.title"
                 >
                     <Link :href="item.href" :class="{ 'pr-11': item.badge, 'opacity-60': item.note }">

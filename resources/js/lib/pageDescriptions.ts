@@ -44,6 +44,7 @@ export const PAGE_DESCRIPTIONS: Record<string, Description> = {
     'settings/Company': 'Your company’s details, logo, email and payments.',
     'settings/Emails': 'Which emails you get — each one has its own switch.',
     'settings/Landing': 'Build your company’s website, with a live preview as you edit.',
+    'settings/Notifications': 'Which notifications you get, and where they reach you.',
     'settings/Password': 'Change the password you sign in with.',
     'settings/Profile': 'Your name, email and photo.',
     'settings/TwoFactor': 'Two-step sign-in, for extra security.',

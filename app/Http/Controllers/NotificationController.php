@@ -64,10 +64,20 @@ class NotificationController extends Controller
             ],
             'filter' => $unread ? 'unread' : 'all',
             'kind' => $kind,
-            // Lazy, so the live refresh (only `auth` + `notifications`) doesn't rebuild them.
+            // Lazy, so the live refresh (only `auth` + `notifications`) doesn't rebuild it.
             'kinds' => fn (): array => $this->kindsOf($user),
-            'types' => fn () => NotificationTypes::for($user),
-            'preferences' => fn () => NotificationTypes::preferences($user),
+        ]);
+    }
+
+    /** Settings › Notifications: this device, and which types the person gets. */
+    public function settings(Request $request): Response
+    {
+        $user = $request->user();
+        abort_if($user === null, 403);
+
+        return Inertia::render('settings/Notifications', [
+            'types' => NotificationTypes::for($user),
+            'preferences' => NotificationTypes::preferences($user),
             'pushKey' => config('services.webpush.public_key') ?: null,
         ]);
     }

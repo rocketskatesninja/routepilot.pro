@@ -3,7 +3,6 @@ import {
     Banknote,
     BarChart3,
     Bot,
-    Building2,
     CalendarDays,
     ClipboardList,
     CreditCard,
@@ -14,6 +13,7 @@ import {
     Inbox,
     LayoutGrid,
     Map,
+    Settings,
     ShieldCheck,
     Users,
     Waves,
@@ -25,7 +25,8 @@ import {
  * is the densest, so its menu is split into labelled sections (Operations /
  * Customers / Business) with Dashboard and Assistant pinned on top, ungrouped.
  * Shorter menus stay a single unlabelled section. Every role has Assistant
- * right under its home link.
+ * right under its home link. An item's `also` lists the other pages it stands
+ * for (Settings: the subscription and the personal settings pages).
  */
 export type NavSection = { label?: string; items: NavItem[] };
 
@@ -71,8 +72,7 @@ export const navByRole: Record<string, NavSection[]> = {
             label: 'Business',
             items: [
                 { title: 'Insights', href: '/insights', icon: BarChart3 },
-                { title: 'Company', href: '/company', icon: Building2 },
-                { title: 'Subscription', href: '/billing', icon: CreditCard },
+                { title: 'Settings', href: '/company', icon: Settings, also: ['/billing', '/settings'] },
                 { title: 'Landing page', href: '/company/landing', icon: Globe },
             ],
         },
@@ -104,13 +104,13 @@ export const navByRole: Record<string, NavSection[]> = {
 
 /** Every page in a role's menu (what the assistant may link to with [[page:…]]). */
 export function navPaths(role: string): string[] {
-    return (navByRole[role] ?? []).flatMap((section) => section.items.map((item) => item.href));
+    return (navByRole[role] ?? []).flatMap((section) => section.items.flatMap((item) => [item.href, ...(item.also ?? [])]));
 }
 
 /** A menu page's name for this role ("Schedule"), or null when it isn't in their menu. */
 export function navTitle(role: string, path: string): string | null {
     for (const section of navByRole[role] ?? []) {
-        const item = section.items.find((i) => i.href === path);
+        const item = section.items.find((i) => i.href === path || i.also?.includes(path));
         if (item) return item.title;
     }
     return null;

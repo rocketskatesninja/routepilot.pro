@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import NotificationSettings from '@/components/NotificationSettings.vue';
 import Pagination from '@/components/Pagination.vue';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -44,11 +43,6 @@ const props = defineProps<{
     kind: string | null;
     /** The kinds this person has, to filter by (key → name). */
     kinds: Record<string, string>;
-    /** The types this user gets, each with a switch under Settings. */
-    types: Record<string, [string, string]>;
-    preferences: Record<string, boolean>;
-    /** The server's web-push key; null when phone notifications aren't set up. */
-    pushKey: string | null;
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Notifications', href: '/notifications' }];
@@ -74,15 +68,10 @@ const SEVERITY: Record<Severity, { text: string; bg: string }> = {
     success: { text: 'text-emerald-500', bg: 'bg-emerald-500/10' },
 };
 
-const settingsOpen = ref(false);
 const list = computed(() => props.notifications.list);
-const hasTypes = Object.keys(props.types).length > 0;
 
 // All / Unread and the kind live in the address, so paging and the live refresh keep them.
-const setFilter = (filter: 'all' | 'unread') => {
-    settingsOpen.value = false;
-    visitQuery({ filter: filter === 'unread' ? 'unread' : undefined, page: undefined });
-};
+const setFilter = (filter: 'all' | 'unread') => visitQuery({ filter: filter === 'unread' ? 'unread' : undefined, page: undefined });
 const setKind = (e: Event) => visitQuery({ kind: (e.target as HTMLSelectElement).value || undefined, page: undefined });
 
 // Grouped under the day they arrived (Today / Yesterday / Monday, Oct 26), each with its time.
@@ -150,11 +139,7 @@ const emptyText = computed(() =>
                 <button
                     type="button"
                     class="rounded px-2 py-1 transition-colors"
-                    :class="
-                        !settingsOpen && props.filter === 'all'
-                            ? 'bg-muted text-foreground font-medium'
-                            : 'text-muted-foreground hover:text-foreground'
-                    "
+                    :class="props.filter === 'all' ? 'bg-muted text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'"
                     @click="setFilter('all')"
                 >
                     All <span class="text-muted-foreground text-xs">{{ props.notifications.all }}</span>
@@ -162,11 +147,7 @@ const emptyText = computed(() =>
                 <button
                     type="button"
                     class="rounded px-2 py-1 transition-colors"
-                    :class="
-                        !settingsOpen && props.filter === 'unread'
-                            ? 'bg-muted text-foreground font-medium'
-                            : 'text-muted-foreground hover:text-foreground'
-                    "
+                    :class="props.filter === 'unread' ? 'bg-muted text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'"
                     @click="setFilter('unread')"
                 >
                     Unread
@@ -174,116 +155,108 @@ const emptyText = computed(() =>
                         props.notifications.unread
                     }}</span>
                 </button>
-                <button
-                    v-if="hasTypes"
-                    type="button"
-                    class="inline-flex items-center gap-1.5 rounded px-2 py-1 transition-colors"
-                    :class="settingsOpen ? 'bg-muted text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'"
+                <Link
+                    href="/settings/notifications"
+                    class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 rounded px-2 py-1 transition-colors"
                     title="Choose which notifications you get"
-                    @click="settingsOpen = true"
                 >
                     <Settings class="size-3.5" /> <span class="hidden sm:inline">Settings</span>
-                </button>
+                </Link>
             </div>
-            <template v-if="!settingsOpen">
-                <select
-                    v-if="Object.keys(props.kinds).length > 1"
-                    :value="props.kind ?? ''"
-                    aria-label="Kind"
-                    class="border-input bg-background h-8 w-40 rounded-md border px-2 text-sm"
-                    @change="setKind"
-                >
-                    <option value="">Every kind</option>
-                    <option v-for="(label, key) in props.kinds" :key="key" :value="key">{{ label }}</option>
-                </select>
-                <template v-if="ticked.length">
-                    <Button size="sm" variant="outline" @click="bulk('read')"><Check class="mr-1 size-3.5" /> Mark {{ ticked.length }} read</Button>
-                    <Button size="sm" variant="outline" @click="bulk('dismiss')"><X class="mr-1 size-3.5" /> Dismiss {{ ticked.length }}</Button>
-                </template>
-                <template v-else>
-                    <Button v-if="props.notifications.unread > 0" size="sm" variant="outline" @click="readAll">Mark all read</Button>
-                    <Button v-if="props.notifications.all > 0" size="sm" variant="outline" @click="clearAll">Clear all</Button>
-                </template>
+            <select
+                v-if="Object.keys(props.kinds).length > 1"
+                :value="props.kind ?? ''"
+                aria-label="Kind"
+                class="border-input bg-background h-8 w-40 rounded-md border px-2 text-sm"
+                @change="setKind"
+            >
+                <option value="">Every kind</option>
+                <option v-for="(label, key) in props.kinds" :key="key" :value="key">{{ label }}</option>
+            </select>
+            <template v-if="ticked.length">
+                <Button size="sm" variant="outline" @click="bulk('read')"><Check class="mr-1 size-3.5" /> Mark {{ ticked.length }} read</Button>
+                <Button size="sm" variant="outline" @click="bulk('dismiss')"><X class="mr-1 size-3.5" /> Dismiss {{ ticked.length }}</Button>
+            </template>
+            <template v-else>
+                <Button v-if="props.notifications.unread > 0" size="sm" variant="outline" @click="readAll">Mark all read</Button>
+                <Button v-if="props.notifications.all > 0" size="sm" variant="outline" @click="clearAll">Clear all</Button>
             </template>
         </template>
 
         <div class="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 p-4">
-            <NotificationSettings v-if="settingsOpen" :types="props.types" :preferences="props.preferences" :push-key="props.pushKey" />
-            <template v-else>
-                <div class="border-border overflow-hidden rounded-xl border">
-                    <label v-if="list.data.length" class="bg-muted/40 text-muted-foreground flex items-center gap-3 px-4 py-2 text-xs">
-                        <input type="checkbox" class="border-input size-4 rounded pointer-coarse:size-5" :checked="allTicked" @change="tickAll" />
-                        Select all on this page
-                    </label>
-                    <template v-for="g in groups" :key="g.label">
-                        <h2 class="border-border text-muted-foreground border-t px-4 pt-3 pb-1 text-xs font-semibold tracking-wide uppercase">
-                            {{ g.label }}
-                        </h2>
-                        <ul class="divide-border divide-y text-sm">
-                            <li
-                                v-for="n in g.items"
-                                :key="n.id"
-                                class="group hover:bg-muted/40 flex items-start gap-3 px-4 py-3 transition-colors"
-                                :class="{ 'bg-muted/30': !n.read }"
+            <div class="border-border overflow-hidden rounded-xl border">
+                <label v-if="list.data.length" class="bg-muted/40 text-muted-foreground flex items-center gap-3 px-4 py-2 text-xs">
+                    <input type="checkbox" class="border-input size-4 rounded pointer-coarse:size-5" :checked="allTicked" @change="tickAll" />
+                    Select all on this page
+                </label>
+                <template v-for="g in groups" :key="g.label">
+                    <h2 class="border-border text-muted-foreground border-t px-4 pt-3 pb-1 text-xs font-semibold tracking-wide uppercase">
+                        {{ g.label }}
+                    </h2>
+                    <ul class="divide-border divide-y text-sm">
+                        <li
+                            v-for="n in g.items"
+                            :key="n.id"
+                            class="group hover:bg-muted/40 flex items-start gap-3 px-4 py-3 transition-colors"
+                            :class="{ 'bg-muted/30': !n.read }"
+                        >
+                            <input
+                                type="checkbox"
+                                class="border-input mt-2 size-4 shrink-0 rounded pointer-coarse:size-5"
+                                :checked="ticked.includes(n.id)"
+                                :aria-label="`Select “${n.title}”`"
+                                @change="tick(n.id)"
+                            />
+                            <span
+                                class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg"
+                                :class="[SEVERITY[n.severity].bg, n.read ? 'opacity-60' : '']"
                             >
-                                <input
-                                    type="checkbox"
-                                    class="border-input mt-2 size-4 shrink-0 rounded pointer-coarse:size-5"
-                                    :checked="ticked.includes(n.id)"
-                                    :aria-label="`Select “${n.title}”`"
-                                    @change="tick(n.id)"
-                                />
-                                <span
-                                    class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg"
-                                    :class="[SEVERITY[n.severity].bg, n.read ? 'opacity-60' : '']"
-                                >
-                                    <component :is="iconFor(n)" class="size-4" :class="SEVERITY[n.severity].text" />
-                                </span>
+                                <component :is="iconFor(n)" class="size-4" :class="SEVERITY[n.severity].text" />
+                            </span>
 
-                                <!-- Opening marks it read on the way (NotificationController::open). -->
-                                <Link :href="`/notifications/${n.id}/open`" class="min-w-0 flex-1 text-left">
-                                    <div class="flex items-center gap-2">
-                                        <span class="truncate font-medium" :class="{ 'text-muted-foreground': n.read }" :title="n.title">{{
-                                            n.title
-                                        }}</span>
-                                        <span v-if="!n.read" class="size-2 shrink-0 rounded-full bg-sky-500" aria-label="Unread" />
-                                    </div>
-                                    <p class="text-muted-foreground">{{ n.body }}</p>
-                                    <p class="text-muted-foreground text-xs" :title="n.on ?? undefined">{{ timeOf(n.at) }}</p>
-                                </Link>
-
-                                <!-- Finger-sized on touch screens. -->
-                                <div class="flex shrink-0 items-center gap-1">
-                                    <button
-                                        type="button"
-                                        class="text-muted-foreground hover:bg-muted hover:text-foreground grid place-items-center rounded p-1.5 transition-colors pointer-coarse:size-11"
-                                        :title="n.read ? 'Mark as unread' : 'Mark as read'"
-                                        :aria-label="n.read ? 'Mark as unread' : 'Mark as read'"
-                                        @click.stop="toggleRead(n)"
-                                    >
-                                        <component :is="n.read ? RotateCcw : Check" class="size-4 pointer-coarse:size-5" />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="text-muted-foreground hover:bg-muted hover:text-foreground grid place-items-center rounded p-1.5 transition-colors pointer-coarse:size-11"
-                                        title="Dismiss"
-                                        aria-label="Dismiss"
-                                        @click.stop="dismiss(n)"
-                                    >
-                                        <X class="size-4 pointer-coarse:size-5" />
-                                    </button>
+                            <!-- Opening marks it read on the way (NotificationController::open). -->
+                            <Link :href="`/notifications/${n.id}/open`" class="min-w-0 flex-1 text-left">
+                                <div class="flex items-center gap-2">
+                                    <span class="truncate font-medium" :class="{ 'text-muted-foreground': n.read }" :title="n.title">{{
+                                        n.title
+                                    }}</span>
+                                    <span v-if="!n.read" class="size-2 shrink-0 rounded-full bg-sky-500" aria-label="Unread" />
                                 </div>
-                            </li>
-                        </ul>
-                    </template>
+                                <p class="text-muted-foreground">{{ n.body }}</p>
+                                <p class="text-muted-foreground text-xs" :title="n.on ?? undefined">{{ timeOf(n.at) }}</p>
+                            </Link>
 
-                    <p v-if="list.data.length === 0" class="text-muted-foreground px-4 py-10 text-center text-sm">
-                        <Bell class="mx-auto mb-2 size-6 opacity-50" />
-                        {{ emptyText }}
-                    </p>
-                </div>
-                <Pagination v-if="list.last_page > 1" :meta="list" />
-            </template>
+                            <!-- Finger-sized on touch screens. -->
+                            <div class="flex shrink-0 items-center gap-1">
+                                <button
+                                    type="button"
+                                    class="text-muted-foreground hover:bg-muted hover:text-foreground grid place-items-center rounded p-1.5 transition-colors pointer-coarse:size-11"
+                                    :title="n.read ? 'Mark as unread' : 'Mark as read'"
+                                    :aria-label="n.read ? 'Mark as unread' : 'Mark as read'"
+                                    @click.stop="toggleRead(n)"
+                                >
+                                    <component :is="n.read ? RotateCcw : Check" class="size-4 pointer-coarse:size-5" />
+                                </button>
+                                <button
+                                    type="button"
+                                    class="text-muted-foreground hover:bg-muted hover:text-foreground grid place-items-center rounded p-1.5 transition-colors pointer-coarse:size-11"
+                                    title="Dismiss"
+                                    aria-label="Dismiss"
+                                    @click.stop="dismiss(n)"
+                                >
+                                    <X class="size-4 pointer-coarse:size-5" />
+                                </button>
+                            </div>
+                        </li>
+                    </ul>
+                </template>
+
+                <p v-if="list.data.length === 0" class="text-muted-foreground px-4 py-10 text-center text-sm">
+                    <Bell class="mx-auto mb-2 size-6 opacity-50" />
+                    {{ emptyText }}
+                </p>
+            </div>
+            <Pagination v-if="list.last_page > 1" :meta="list" />
         </div>
     </AppLayout>
 </template>

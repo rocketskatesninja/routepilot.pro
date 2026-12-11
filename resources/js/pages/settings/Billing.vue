@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
+import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { formatMoney } from '@/lib/utils';
 import { type BreadcrumbItem } from '@/types';
 import { Head, usePage } from '@inertiajs/vue3';
@@ -69,80 +70,83 @@ const toneClass = (tone: string) =>
     <Head title="Subscription" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-4">
-            <!-- status -->
-            <div v-if="banner" class="flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium" :class="toneClass(banner.tone)">
-                <component :is="banner.icon" class="size-5 shrink-0" />
-                <span>{{ banner.text }}</span>
-            </div>
+        <SettingsLayout>
+            <div class="flex flex-col gap-6">
+                <!-- status -->
+                <div v-if="banner" class="flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium" :class="toneClass(banner.tone)">
+                    <component :is="banner.icon" class="size-5 shrink-0" />
+                    <span>{{ banner.text }}</span>
+                </div>
 
-            <!-- plan + usage -->
-            <div class="border-border rounded-xl border p-5">
-                <div class="mb-4 flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-semibold">Your plan</h2>
-                        <p class="text-muted-foreground text-sm">
-                            {{ formatMoney(plan.base_price) }}/mo base — includes {{ plan.included_pools }} pools. Extra pools are
-                            {{ formatMoney(plan.price_per_pool) }} each. Techs are unlimited and free.
-                        </p>
+                <!-- plan + usage -->
+                <div class="border-border rounded-xl border p-5">
+                    <div class="mb-4 flex items-start justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-semibold">Your plan</h2>
+                            <p class="text-muted-foreground text-sm">
+                                {{ formatMoney(plan.base_price) }}/mo base — includes {{ plan.included_pools }} pools. Extra pools are
+                                {{ formatMoney(plan.price_per_pool) }} each. Techs are unlimited and free.
+                            </p>
+                        </div>
                     </div>
-                </div>
 
-                <div v-if="billing" class="border-border overflow-hidden rounded-lg border">
-                    <table class="w-full text-sm">
-                        <tbody>
-                            <tr class="border-border border-b">
-                                <td class="px-4 py-2.5 font-medium">Base plan</td>
-                                <td class="text-muted-foreground px-4 py-2.5 text-right">includes {{ plan.included_pools }} pools</td>
-                                <td class="px-4 py-2.5 text-right font-medium">{{ formatMoney(billing.usage.base) }}</td>
-                            </tr>
-                            <tr class="border-border border-b">
-                                <td class="px-4 py-2.5 font-medium">Pools</td>
-                                <td class="text-muted-foreground px-4 py-2.5 text-right">
-                                    {{ billing.usage.pools.used }} used<span v-if="billing.usage.pools.over">
-                                        · {{ billing.usage.pools.over }} over</span
-                                    >
-                                </td>
-                                <td class="px-4 py-2.5 text-right font-medium">{{ formatMoney(billing.usage.pools.overage) }}</td>
-                            </tr>
-                            <tr class="bg-muted/40">
-                                <td class="px-4 py-3 font-semibold" colspan="2">Estimated monthly total</td>
-                                <td class="px-4 py-3 text-right text-base font-bold">{{ formatMoney(billing.usage.estimated_total) }}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p v-if="billing" class="text-muted-foreground mt-3 text-xs">
-                    Extra pools are counted on your renewal day: a pool added mid-month is first billed at your next renewal, with no partial charges.
-                </p>
-            </div>
-
-            <!-- actions (hidden for complimentary accounts — nothing to pay) -->
-            <div v-if="!billing?.free" class="border-border flex items-center justify-between gap-4 rounded-xl border p-5">
-                <div>
-                    <h3 class="font-semibold">{{ billing?.subscribed ? 'Manage subscription' : 'Subscribe' }}</h3>
-                    <p class="text-muted-foreground text-sm">
-                        {{
-                            billing?.subscribed
-                                ? 'Update your card, view invoices, or cancel in the Stripe portal.'
-                                : 'Add a payment method to continue after your trial. You won’t be charged until the trial ends.'
-                        }}
+                    <div v-if="billing" class="border-border overflow-hidden rounded-lg border">
+                        <table class="w-full text-sm">
+                            <tbody>
+                                <tr class="border-border border-b">
+                                    <td class="px-4 py-2.5 font-medium">Base plan</td>
+                                    <td class="text-muted-foreground px-4 py-2.5 text-right">includes {{ plan.included_pools }} pools</td>
+                                    <td class="px-4 py-2.5 text-right font-medium">{{ formatMoney(billing.usage.base) }}</td>
+                                </tr>
+                                <tr class="border-border border-b">
+                                    <td class="px-4 py-2.5 font-medium">Pools</td>
+                                    <td class="text-muted-foreground px-4 py-2.5 text-right">
+                                        {{ billing.usage.pools.used }} used<span v-if="billing.usage.pools.over">
+                                            · {{ billing.usage.pools.over }} over</span
+                                        >
+                                    </td>
+                                    <td class="px-4 py-2.5 text-right font-medium">{{ formatMoney(billing.usage.pools.overage) }}</td>
+                                </tr>
+                                <tr class="bg-muted/40">
+                                    <td class="px-4 py-3 font-semibold" colspan="2">Estimated monthly total</td>
+                                    <td class="px-4 py-3 text-right text-base font-bold">{{ formatMoney(billing.usage.estimated_total) }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p v-if="billing" class="text-muted-foreground mt-3 text-xs">
+                        Extra pools are counted on your renewal day: a pool added mid-month is first billed at your next renewal, with no partial
+                        charges.
                     </p>
                 </div>
 
-                <template v-if="!configured">
-                    <Button disabled>Coming soon</Button>
-                </template>
-                <a v-else-if="billing?.subscribed" :href="route('billing.portal')">
-                    <Button variant="outline"><CreditCard class="mr-1 size-4" /> Manage billing</Button>
-                </a>
-                <form v-else method="POST" :action="route('billing.checkout')">
-                    <input type="hidden" name="_token" :value="csrf" />
-                    <Button type="submit"><CreditCard class="mr-1 size-4" /> Subscribe</Button>
-                </form>
-            </div>
+                <!-- actions (hidden for complimentary accounts — nothing to pay) -->
+                <div v-if="!billing?.free" class="border-border flex items-center justify-between gap-4 rounded-xl border p-5">
+                    <div>
+                        <h3 class="font-semibold">{{ billing?.subscribed ? 'Manage subscription' : 'Subscribe' }}</h3>
+                        <p class="text-muted-foreground text-sm">
+                            {{
+                                billing?.subscribed
+                                    ? 'Update your card, view invoices, or cancel in the Stripe portal.'
+                                    : 'Add a payment method to continue after your trial. You won’t be charged until the trial ends.'
+                            }}
+                        </p>
+                    </div>
 
-            <p class="text-muted-foreground px-1 text-xs">Billing is handled securely by Stripe. We never store your card details.</p>
-        </div>
+                    <template v-if="!configured">
+                        <Button disabled>Coming soon</Button>
+                    </template>
+                    <a v-else-if="billing?.subscribed" :href="route('billing.portal')">
+                        <Button variant="outline"><CreditCard class="mr-1 size-4" /> Manage billing</Button>
+                    </a>
+                    <form v-else method="POST" :action="route('billing.checkout')">
+                        <input type="hidden" name="_token" :value="csrf" />
+                        <Button type="submit"><CreditCard class="mr-1 size-4" /> Subscribe</Button>
+                    </form>
+                </div>
+
+                <p class="text-muted-foreground px-1 text-xs">Billing is handled securely by Stripe. We never store your card details.</p>
+            </div>
+        </SettingsLayout>
     </AppLayout>
 </template>

@@ -8,10 +8,10 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
 import { useCustomerBilling } from '@/composables/useCustomerBilling';
 import { useFeature } from '@/composables/useFeature';
 import AppLayout from '@/layouts/AppLayout.vue';
+import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { Check } from '@lucide/vue';
@@ -101,7 +101,7 @@ const failedOn = computed(() =>
 const connectForm = useForm({});
 const connectStripe = () => connectForm.post('/company/connect', { preserveScroll: true });
 
-// Left-hand tabs. Profile/address share one form (PATCH /company); email and
+// The tabs. Profile/address share one form (PATCH /company); email and
 // payments are their own concerns. (AI is platform-managed by the super-admin.)
 const billing = useCustomerBilling();
 const website = useFeature('landing_page');
@@ -122,26 +122,23 @@ const onCompanyTab = computed(() => ['profile', 'address'].includes(activeTab.va
     <Head title="Company settings" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="px-4 py-6">
-            <div class="flex flex-col lg:flex-row lg:space-x-12">
-                <aside class="w-full max-w-xl lg:w-48">
-                    <!-- A row of tabs while the settings sit below them (wrapping on a phone), a list on the left once there's room. -->
-                    <nav class="flex flex-wrap gap-1 lg:flex-col">
-                        <Button
-                            v-for="tab in tabs"
-                            :key="tab.key"
-                            variant="ghost"
-                            :class="['lg:w-full lg:justify-start', { 'bg-muted': activeTab === tab.key }]"
-                            @click="activeTab = tab.key"
-                        >
-                            {{ tab.label }}
-                        </Button>
-                    </nav>
-                </aside>
+        <SettingsLayout>
+            <div>
+                <!-- The company's settings, a tab each. -->
+                <nav class="border-border mb-6 flex flex-wrap gap-1 border-b pb-3">
+                    <Button
+                        v-for="tab in tabs"
+                        :key="tab.key"
+                        variant="ghost"
+                        size="sm"
+                        :class="{ 'bg-muted': activeTab === tab.key }"
+                        @click="activeTab = tab.key"
+                    >
+                        {{ tab.label }}
+                    </Button>
+                </nav>
 
-                <Separator class="my-6 lg:hidden" />
-
-                <div class="flex-1 md:max-w-2xl">
+                <div>
                     <!-- Profile / address / AI all save together via PATCH /company -->
                     <form v-show="onCompanyTab" class="space-y-6" @submit.prevent="submit">
                         <div v-show="activeTab === 'profile'" class="flex flex-col space-y-6">
@@ -419,6 +416,6 @@ const onCompanyTab = computed(() => ['profile', 'address'].includes(activeTab.va
                     </div>
                 </div>
             </div>
-        </div>
+        </SettingsLayout>
     </AppLayout>
 </template>

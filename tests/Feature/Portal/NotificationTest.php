@@ -87,15 +87,16 @@ test('a user clears all their notifications', function () {
 
 test('the page lists only the notification types the user gets, all on by default', function () {
     $this->actingAs($this->admin)
-        ->get('/notifications')
+        ->get('/settings/notifications')
         ->assertInertia(fn (Assert $page) => $page
+            ->component('settings/Notifications')
             ->has('types.service_request')
             ->has('types.missed_stops')
             ->missing('types.visit_completed')
             ->where('preferences.service_request', true));
 
     $this->actingAs($this->user)
-        ->get('/notifications')
+        ->get('/settings/notifications')
         ->assertInertia(fn (Assert $page) => $page
             ->has('types.visit_completed')
             ->missing('types.service_request'));

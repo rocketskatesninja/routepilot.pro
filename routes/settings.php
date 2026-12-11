@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Settings\PasswordController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\TwoFactorController;
@@ -19,6 +20,8 @@ Route::middleware('auth')->group(function () {
     Route::get('settings/appearance', function () {
         return Inertia::render('settings/Appearance');
     })->name('appearance');
+
+    Route::get('settings/notifications', [NotificationController::class, 'settings'])->name('notifications.settings');
 
     // Two-factor authentication (staff only — enforced in the controller).
     Route::get('settings/two-factor', [TwoFactorController::class, 'show'])->name('two-factor.show');
