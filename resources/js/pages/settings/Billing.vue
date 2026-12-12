@@ -145,7 +145,7 @@ const toneClass = (tone: string) =>
                     </form>
                 </div>
 
-                <p class="text-muted-foreground px-1 text-xs">Billing is handled securely by Stripe. We never store your card details.</p>
+                <p class="text-muted-foreground px-1 text-xs">Billing is handled securely by Stripe. We never see or store your full card number.</p>
             </div>
         </SettingsLayout>
     </AppLayout>

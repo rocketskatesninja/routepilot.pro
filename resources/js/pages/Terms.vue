@@ -26,7 +26,7 @@ const toc = [
     <LegalShell
         title="Terms of Service"
         subtitle="Please read these terms carefully before using the RoutePilot platform."
-        updated="Last updated: October 19, 2026 · Effective: October 19, 2026"
+        updated="Last updated: December 12, 2026 · Effective: October 19, 2026"
         :toc="toc"
     >
         <div class="border-primary/25 bg-primary/10 text-foreground rounded-xl border p-4 text-sm">
@@ -49,9 +49,9 @@ const toc = [
                 <li>Route planning, scheduling, and optimization</li>
                 <li>Water chemistry tracking, analysis, and treatment recommendations</li>
                 <li>Customer and pool management</li>
-                <li>Agent/technician mobile dashboards</li>
+                <li>A field app for technicians, on their phones</li>
                 <li>Customer-facing portal with service history and billing</li>
-                <li>Customizable public landing pages per tenant</li>
+                <li>A customizable public website for each company</li>
                 <li>AI-powered assistant for business and chemistry questions</li>
                 <li>Notification and invoice systems</li>
                 <li>Chemical inventory management</li>
@@ -65,8 +65,8 @@ const toc = [
                 individuals.
             </p>
             <p>
-                As a tenant administrator, you may create accounts for agents (technicians) and grant portal access to customers. You are responsible
-                for the activity of all users under your tenant account.
+                As a company administrator, you may create accounts for technicians and grant portal access to customers. You are responsible for the
+                activity of all users under your company's account.
             </p>
             <p>You must provide accurate and complete information when creating your account and keep it up to date.</p>
         </LegalSection>
@@ -120,13 +120,15 @@ const toc = [
 
         <LegalSection :n="7" id="payment" title="Payment &amp; Billing">
             <p>
-                RoutePilot may offer free and paid subscription tiers. If you subscribe to a paid plan, you agree to pay the applicable fees. Fees are
-                billed in advance on a monthly or annual basis.
+                RoutePilot starts with a free trial. To keep using it afterwards you subscribe to a paid plan and agree to pay the applicable fees: a
+                monthly base price, plus a price for each pool over the number the plan includes. Fees are billed monthly in advance through Stripe;
+                pools over the included number are counted on your renewal day. Current prices are shown on our pricing page and on your Subscription
+                page.
             </p>
             <p>
-                RoutePilot does not directly process payments between you and your customers. The "Pay Now" links and invoice features in the customer
-                portal direct customers to your own configured payment provider (PayPal, Stripe, Venmo, Zelle, or a custom URL). We are not a party to
-                those transactions.
+                If you bill your customers through RoutePilot, their card payments are processed by Stripe and deposited to the Stripe account you
+                connect. A small platform fee is kept from each card payment. Payments you record yourself (cash, check, bank transfer) do not pass
+                through RoutePilot or Stripe. Those transactions are between you and your customer; we are not a party to them.
             </p>
             <p>
                 We reserve the right to change pricing with 30 days' written notice. You may cancel your subscription at any time; cancellation takes
