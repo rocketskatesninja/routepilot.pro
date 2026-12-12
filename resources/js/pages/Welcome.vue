@@ -313,14 +313,14 @@ const included = [
                         </p>
                     </div>
 
-                    <!-- Right: the product itself — the office dashboard with today's routes on the map.
+                    <!-- Right: the product itself — the office dashboard (re-shoot it with ~/qa-scripts/routepilot-hero-shot.cjs).
                          Big on purpose: wider than its column, so on a narrower screen it runs off the right edge. -->
                     <div class="hero-animate hero-d3 hidden lg:block">
                         <img
                             src="/assets/images/screenshots/hero-dashboard.jpg"
-                            alt="The RoutePilot dashboard: today's stops, customer requests and the day's routes on a map"
+                            alt="The RoutePilot dashboard: today's stops and customer requests beside the day's routes on a map and the weather"
                             width="1920"
-                            height="1122"
+                            height="1388"
                             class="hero-shot"
                         />
                     </div>
