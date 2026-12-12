@@ -274,7 +274,7 @@ const included = [
                 </div>
 
                 <div
-                    class="relative z-10 mx-auto grid w-full max-w-[96rem] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-12"
+                    class="relative z-10 mx-auto grid w-full max-w-[96rem] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-[2.4rem]"
                 >
                     <!-- Left: copy -->
                     <div class="text-center lg:text-left">
