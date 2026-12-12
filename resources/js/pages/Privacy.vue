@@ -58,8 +58,10 @@ const toc = [
                 route schedules, inventory, and billing records that you create through the platform. This data is yours.
             </p>
             <p>
-                <strong>Location Data.</strong> We collect addresses and GPS coordinates for service locations to enable route optimization and map
-                features. We also use your pool location to fetch local weather forecasts.
+                <strong>Location Data.</strong> We collect addresses and map coordinates for service locations to enable route optimization and map
+                features, and we use your business address to fetch local weather forecasts. While a technician uses the field app with location
+                turned on, we record their phone's last known position (shown to their company's office, and deleted after 7 days) and where each
+                visit was completed (kept on the visit report).
             </p>
             <p>
                 <strong>Usage Data.</strong> We collect standard server logs including IP address, browser type, pages visited, and timestamps. This
@@ -71,7 +73,8 @@ const toc = [
             </p>
             <p>
                 <strong>Customer Portal Data.</strong> When homeowners access your customer portal, submit contact forms, or request services, that
-                data is stored in your account's database. You are the data controller for this information.
+                data is stored in your account's database. You are the data controller for this information. For a contact form or chat on a company's
+                website we also record the sender's IP address, to limit abuse; it is cleared after 90 days.
             </p>
             <p>
                 <strong>Communications.</strong> If you contact us via email or support channels, we retain those communications to assist you and
@@ -99,20 +102,30 @@ const toc = [
             <p><strong>We do not sell your data.</strong> We share information only in these limited circumstances:</p>
             <ul>
                 <li>
-                    <strong>AI Providers:</strong> Chat messages are sent to Anthropic (Claude) or OpenAI for processing. These providers do not
-                    retain your data for training. Your API key (if provided) is used directly.
+                    <strong>AI Providers:</strong> Messages to the AI Assistant, with the business details needed to answer them, are sent to OpenAI
+                    or Anthropic (Claude) for processing. RoutePilot chooses the provider and uses its own account with them. Under their API terms,
+                    these providers do not use this data to train their models.
                 </li>
                 <li>
-                    <strong>Weather Services:</strong> Pool location coordinates are sent to Open-Meteo (a free, open-source weather API) to fetch
-                    forecasts. No personally identifiable information is transmitted.
+                    <strong>Weather Services:</strong> The map coordinates of your business address are sent to Open-Meteo (a free, open-source
+                    weather API) to fetch forecasts. No personally identifiable information is transmitted.
                 </li>
                 <li>
-                    <strong>Map Services:</strong> If you enable Google Maps, location data is sent to Google for map rendering. Otherwise, we use
-                    OpenStreetMap (no data sharing required).
+                    <strong>Map Services:</strong> Maps are drawn with Google Maps. When a page shows a map, your browser loads it from Google, and
+                    the locations shown on it are sent to Google for map rendering.
                 </li>
                 <li>
-                    <strong>Geocoding:</strong> Service addresses and your business address are sent to Google (the Google Maps Geocoding API) to find
-                    their map coordinates. Only the address is sent, not the name of the person it belongs to.
+                    <strong>Geocoding:</strong> Service addresses, your business address and the ZIP code for a website's service-area map are sent to
+                    Google (the Google Maps Geocoding API) to find their map coordinates. Only the address is sent, not the name of the person it
+                    belongs to.
+                </li>
+                <li>
+                    <strong>Payments:</strong> Card payments are handled by Stripe. Card details are entered on Stripe's pages and go to Stripe; we
+                    never see or store the full card number. We keep only a card's brand, last four digits and expiry date, so you can recognise it.
+                </li>
+                <li>
+                    <strong>Phone and Desktop Notifications:</strong> If you turn on notifications on a device, each one is delivered through that
+                    browser's push service (run by Google, Mozilla or Apple).
                 </li>
                 <li>
                     <strong>Email Delivery:</strong> We use your configured SMTP provider (or our platform default) to send emails on your behalf.
@@ -130,7 +143,7 @@ const toc = [
                 We use essential cookies for authentication and session management. We use localStorage for theme preferences (dark/light mode) and UI
                 state. We do not use third-party analytics, advertising cookies, or tracking pixels.
             </p>
-            <p>If you enable Google Maps on your account, Google may set its own cookies subject to Google's privacy policy.</p>
+            <p>Pages that show a map load Google Maps, and Google may set its own cookies subject to Google's privacy policy.</p>
         </LegalSection>
 
         <LegalSection :n="6" id="security" title="Data Security">
@@ -140,7 +153,7 @@ const toc = [
                 <li>Passwords stored using bcrypt hashing (never stored in plain text)</li>
                 <li>Database-backed sessions with configurable lifetime</li>
                 <li>CSRF protection on all state-changing requests</li>
-                <li>Role-based access control (tenant admin, agent, customer)</li>
+                <li>Role-based access control (company admin, technician, customer)</li>
                 <li>Tenant data isolation — each company's data is logically separated</li>
                 <li>API keys and sensitive settings encrypted at rest</li>
             </ul>
@@ -158,8 +171,16 @@ const toc = [
             <p>
                 Your data is deleted on request: ask at any time at <a href="mailto:privacy@punchlistlabs.com">privacy@punchlistlabs.com</a>. Where
                 business records such as invoices and payments must be kept, we remove the personal details from them instead, so they no longer
-                identify anyone. Conversations with the AI assistant are kept with your account and are deleted on request too.
+                identify anyone.
             </p>
+            <p>Some things are removed automatically:</p>
+            <ul>
+                <li>Conversations with the AI Assistant: 45 days after the last message in them</li>
+                <li>Notifications you have read: after 90 days</li>
+                <li>A technician's last known position: after 7 days</li>
+                <li>The IP address recorded with a website contact form or chat: after 90 days</li>
+                <li>Files attached to emails you send to customers: 90 days after sending</li>
+            </ul>
         </LegalSection>
 
         <LegalSection :n="8" id="your-rights" title="Your Rights">
@@ -178,16 +199,16 @@ const toc = [
         <LegalSection :n="9" id="third-parties" title="Third-Party Services">
             <p>RoutePilot integrates with the following third-party services. Each has its own privacy policy:</p>
             <ul>
-                <li><strong>Anthropic (Claude AI)</strong> — AI assistant conversations</li>
-                <li><strong>OpenAI (ChatGPT)</strong> — Alternative AI provider (tenant-configurable)</li>
+                <li><strong>OpenAI</strong> and <strong>Anthropic (Claude)</strong> — AI Assistant conversations (RoutePilot chooses which)</li>
                 <li><strong>Open-Meteo</strong> — Weather forecast data (free, open-source, no API key)</li>
                 <li><strong>Google Maps</strong> — Map rendering and turning addresses into map coordinates (geocoding)</li>
-                <li><strong>OpenStreetMap / CARTO</strong> — Default map tiles (free, no tracking)</li>
+                <li><strong>Stripe</strong> — Card payments and subscriptions</li>
+                <li><strong>Browser push services (Google, Mozilla, Apple)</strong> — Notifications, if you turn them on</li>
                 <li><strong>Google OAuth</strong> — Optional social login</li>
             </ul>
             <p>
-                Payment processing is handled by your own configured provider (PayPal, Stripe, Venmo, Zelle, etc.) — RoutePilot does not process
-                payments directly.
+                Payments are processed by Stripe: your RoutePilot subscription through our Stripe account, and card payments from your customers
+                through the Stripe account you connect. RoutePilot never stores full card numbers.
             </p>
         </LegalSection>
 
