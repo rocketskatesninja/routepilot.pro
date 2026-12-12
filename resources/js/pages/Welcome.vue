@@ -381,10 +381,11 @@ const included = [
                         <!-- Right: the pitch + what's inside the demo -->
                         <div class="reveal" style="transition-delay: 0.1s">
                             <p class="text-primary mb-3 text-sm font-semibold tracking-widest uppercase">Live preview</p>
-                            <h2 class="text-2xl font-bold sm:text-3xl">See a real customer site in action</h2>
+                            <h2 class="text-2xl font-bold sm:text-3xl">See a RoutePilot website in action</h2>
                             <p class="text-muted-foreground mt-4 leading-relaxed">
-                                Every RoutePilot account includes a branded website and customer portal — not a template you wrestle with, but a
-                                complete, ready-to-go site that's live the day you sign up. Explore the demo to see exactly what your clients get.
+                                Every RoutePilot account includes a branded website for your company — not a template you wrestle with, but a
+                                complete, ready-to-go site that's live the day you sign up. This one belongs to our demo company: explore it to see
+                                what your customers would find. Their private portal sits behind its Customer login.
                             </p>
                             <ul class="mt-6 space-y-3 text-sm">
                                 <li v-for="item in demoFeatures" :key="item" class="flex items-start gap-3">
