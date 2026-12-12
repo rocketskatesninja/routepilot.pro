@@ -24,7 +24,7 @@ const toc = [
     <LegalShell
         title="Privacy Policy"
         subtitle="We respect your privacy and are committed to protecting your personal data."
-        updated="Last updated: October 19, 2026 · Effective: October 19, 2026"
+        updated="Last updated: December 12, 2026 · Effective: October 19, 2026"
         :toc="toc"
     >
         <div class="border-primary/25 bg-primary/10 text-foreground rounded-xl border p-4 text-sm">
@@ -110,7 +110,10 @@ const toc = [
                     <strong>Map Services:</strong> If you enable Google Maps, location data is sent to Google for map rendering. Otherwise, we use
                     OpenStreetMap (no data sharing required).
                 </li>
-                <li><strong>Geocoding:</strong> Addresses are sent to OpenStreetMap Nominatim for latitude/longitude conversion.</li>
+                <li>
+                    <strong>Geocoding:</strong> Service addresses and your business address are sent to Google (the Google Maps Geocoding API) to find
+                    their map coordinates. Only the address is sent, not the name of the person it belongs to.
+                </li>
                 <li>
                     <strong>Email Delivery:</strong> We use your configured SMTP provider (or our platform default) to send emails on your behalf.
                 </li>
@@ -178,7 +181,7 @@ const toc = [
                 <li><strong>Anthropic (Claude AI)</strong> — AI assistant conversations</li>
                 <li><strong>OpenAI (ChatGPT)</strong> — Alternative AI provider (tenant-configurable)</li>
                 <li><strong>Open-Meteo</strong> — Weather forecast data (free, open-source, no API key)</li>
-                <li><strong>Google Maps</strong> — Map rendering (optional, tenant-configurable)</li>
+                <li><strong>Google Maps</strong> — Map rendering and turning addresses into map coordinates (geocoding)</li>
                 <li><strong>OpenStreetMap / CARTO</strong> — Default map tiles (free, no tracking)</li>
                 <li><strong>Google OAuth</strong> — Optional social login</li>
             </ul>
