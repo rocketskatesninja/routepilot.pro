@@ -273,7 +273,9 @@ const included = [
                     ></div>
                 </div>
 
-                <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-12">
+                <div
+                    class="relative z-10 mx-auto grid w-full max-w-[96rem] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-12"
+                >
                     <!-- Left: copy -->
                     <div class="text-center lg:text-left">
                         <span
@@ -311,13 +313,14 @@ const included = [
                         </p>
                     </div>
 
-                    <!-- Right: the product itself — the office dashboard with today's routes on the map. -->
+                    <!-- Right: the product itself — the office dashboard with today's routes on the map.
+                         Big on purpose: wider than its column, so on a narrower screen it runs off the right edge. -->
                     <div class="hero-animate hero-d3 hidden lg:block">
                         <img
                             src="/assets/images/screenshots/hero-dashboard.jpg"
                             alt="The RoutePilot dashboard: today's stops, customer requests and the day's routes on a map"
-                            width="1280"
-                            height="748"
+                            width="1920"
+                            height="1122"
                             class="hero-shot"
                         />
                     </div>
