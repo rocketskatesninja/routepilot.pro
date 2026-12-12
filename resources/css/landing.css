@@ -61,7 +61,7 @@
 
 /* The product screenshot in the hero: a framed picture with a soft glow and a slow drift. */
 .hero-shot {
-    width: 125%;
+    width: 112%;
     max-width: none;
     height: auto;
     border-radius: 0.9rem;
