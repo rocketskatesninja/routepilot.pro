@@ -79,7 +79,7 @@ One place for every setting, listed down the left: the company's (**Company**, *
 
 ## Your own settings (/settings)
 
-Under Settings, below the company's: **Profile** (your name, email and photo), **Password**, **Two-factor** (two-step sign-in), **Appearance** (light or dark, Big view) and **Notifications** (which notifications you get, pop-ups on this computer, notifications on your phone).
+Under Settings, below the company's: **Profile** (your name, email and photo), **Password**, **Two-factor** (two-step sign-in), **Appearance** (light or dark, Big view) and **Notifications** (which notifications you get, pop-ups on this computer, notifications on your phone). Customer requests and new website leads are also emailed to the company's admins; turning that type off stops its email too.
 
 ## Subscription (/billing)
 

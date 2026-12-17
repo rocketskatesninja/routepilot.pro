@@ -7,16 +7,16 @@ namespace App\Support;
 use App\Models\User;
 
 /**
- * The in-app notifications a user can turn off, one switch per type, from the
- * notifications page. Each notification's via() asks wantsNotification() with
+ * The in-app notifications a user can turn off, one switch per type, in
+ * Settings › Notifications (the switch covers the phone and email copies too). Each notification's via() asks wantsNotification() with
  * its type (OpsAlert uses its kind); a type with no saved choice is on.
  */
 final class NotificationTypes
 {
     /** type => [name, what it is, who gets it] ('agent_plus' = agents with Tech+) */
     public const TYPES = [
-        'lead_submitted' => ['New leads', 'Someone fills in a form or chats on your website.', ['tenant_admin']],
-        'service_request' => ['Service requests', 'A customer asks for something from their portal.', ['tenant_admin']],
+        'lead_submitted' => ['New leads', 'Someone fills in a form or chats on your website. Also emailed to you.', ['tenant_admin']],
+        'service_request' => ['Service requests', 'A customer asks for something from their portal. Also emailed to you.', ['tenant_admin']],
         'work_order_raised' => ['New work orders', 'Someone on the team raises a work order.', ['tenant_admin', 'agent_plus']],
         'work_order_assigned' => ['Work orders for you', 'Someone assigns a work order to you.', ['tenant_admin', 'agent']],
         'autopay_declined' => ['Declined autopay', 'A customer’s card is declined.', ['tenant_admin']],

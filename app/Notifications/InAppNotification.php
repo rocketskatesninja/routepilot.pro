@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Notifications;
 
+use App\Mail\OfficeNotificationMail;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\DatabaseNotification;
@@ -25,6 +26,12 @@ abstract class InAppNotification extends Notification
     public function via(object $notifiable): array
     {
         return $notifiable instanceof User && ! $notifiable->wantsNotification($this->type()) ? [] : ['database', 'broadcast'];
+    }
+
+    /** Its email, for the few that are also emailed (SendEmailForNotification sends it); null = none. */
+    public function email(): ?OfficeNotificationMail
+    {
+        return null;
     }
 
     /**
