@@ -290,7 +290,8 @@ const included = [
                         </h1>
                         <p class="hero-animate hero-d3 mx-auto mt-5 max-w-xl text-lg leading-relaxed text-sky-100/80 lg:mx-0">
                             Routing, chemistry, scheduling, and billing — and a branded customer website + portal your clients actually love. One
-                            platform, built for pool service companies.
+                            platform for pool service companies,
+                            <strong class="font-semibold text-white">developed by an experienced pool service tech</strong>.
                         </p>
                         <div class="hero-animate hero-d4 mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
                             <Link
