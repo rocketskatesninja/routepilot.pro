@@ -7,9 +7,9 @@ export interface LayoutItem {
 }
 
 /** A list widget's rows, whatever its data calls them. */
-const LIST_KEYS = ['stops', 'orders', 'items', 'top', 'pools', 'markers'] as const;
+const LIST_KEYS = ['stops', 'orders', 'items', 'top', 'pools'] as const;
 
-/** A list widget with nothing in it (it shows one line saying so). Widgets that aren't lists are never empty. */
+/** A list widget with nothing in it (it shows one line saying so). Widgets that aren't lists (the maps too: they still show the office) are never empty. */
 export function widgetIsEmpty(data: unknown): boolean {
     if (Array.isArray(data)) return data.length === 0;
     if (data === null || typeof data !== 'object') return false;

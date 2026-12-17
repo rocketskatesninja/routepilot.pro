@@ -11,6 +11,7 @@ describe('widgetIsEmpty', () => {
         expect(widgetIsEmpty([{ id: 1 }])).toBe(false);
         expect(widgetIsEmpty({ tiles: [] })).toBe(false);
         expect(widgetIsEmpty({ balance: 0 })).toBe(false);
+        expect(widgetIsEmpty({ hq: null, markers: [] })).toBe(false);
         expect(widgetIsEmpty(null)).toBe(false);
         expect(widgetIsEmpty(undefined)).toBe(false);
     });
@@ -22,12 +23,12 @@ describe('compactEmpty', () => {
         { i: 'requests', x: 0, y: 6, w: 12, h: 5 },
         { i: 'work_orders', x: 0, y: 11, w: 12, h: 5 },
     ];
-    it('shrinks empty widgets and moves the rest up', () => {
+    it('shrinks empty lists, keeps the map its set size, and moves the rest up', () => {
         const out = compactEmpty(stack, { route_map: { markers: [] }, requests: [], work_orders: { orders: [{ id: 1 }] } });
         expect(out.map((i) => [i.i, i.y, i.h])).toEqual([
-            ['route_map', 0, 2],
-            ['requests', 2, 2],
-            ['work_orders', 4, 5],
+            ['route_map', 0, 6],
+            ['requests', 6, 2],
+            ['work_orders', 8, 5],
         ]);
     });
     it('leaves a layout with side-by-side widgets as it is', () => {
