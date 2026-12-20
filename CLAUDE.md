@@ -77,3 +77,7 @@ Plus the platform console (super_admin): companies, platform billing, AI setting
 npm audit. `npm run test:click` runs the full browser click test against staging.
 
 Deploy flow: staging (serv, `routepilot.local`) → owner tests → GitHub `main` → production (`deploy.sh` on punch).
+
+On the servers the app runs as its own account, `routepilot` (PHP pool, queue workers, scheduler, Reverb,
+SSR); `storage/` and `bootstrap/cache` belong to it and are closed to every other account. Deploys end with
+`scripts/fix-permissions.sh`; run it after working in the server's tree as yourself.

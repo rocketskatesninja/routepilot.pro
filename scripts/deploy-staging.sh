@@ -22,7 +22,7 @@ if [[ "${1:-}" == "--reset" ]]; then
 else
     echo "▶ Copying the working tree…"
     # Contents only (-c), never owners, groups or folder modes: storage/ and bootstrap/cache
-    # belong to the web server's group there, and -a would hand them this machine's.
+    # belong to the app's own account there (routepilot), and -a would hand them this machine's.
     git ls-files -co --exclude-standard -z | rsync -lcE --no-implied-dirs --from0 --files-from=- --ignore-missing-args ./ "$HOST:$DIR/"
     # Files this tree removed since main.
     git diff --name-only --diff-filter=D -z origin/main | ssh "$HOST" "cd $DIR && xargs -0 -r rm -f --"
@@ -40,6 +40,9 @@ npm run build > /tmp/routepilot-build.log 2>&1 || { tail -30 /tmp/routepilot-bui
 echo "▶ Migrations + clearing caches…"
 php artisan migrate --force
 php artisan optimize:clear > /dev/null     # never cached here: the test suite would read the cache
+
+echo "▶ Handing storage back to the app's account…"
+scripts/fix-permissions.sh
 
 echo "▶ Reloading PHP-FPM + restarting SSR/worker/Reverb…"
 sudo systemctl reload php8.5-fpm
